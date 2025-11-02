@@ -13,6 +13,7 @@ dnsmasq
 dnsutils
 dosfstools
 dwarves
+e2fsprogs
 elfutils
 ethtool
 exfat-fuse
@@ -28,9 +29,12 @@ ima-evm-utils
 iproute
 iptables
 iputils-clockdiff
+iputils-ping
 iputils-tracepath
+isc-dhcp-client
 isc-dhcp-server
 libaio
+libcap
 libntfs
 libopencryptoki0
 libtirpc
@@ -63,6 +67,7 @@ trousers
 udisks2
 unzip
 update-inetd
+util-linux
 uuid-runtime
 vsftpd
 wireguard

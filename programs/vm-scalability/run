@@ -11,6 +11,7 @@
 # - repeat
 # - cpu_delay
 # - sync_free
+# - timed_wp
 
 # The value of "pre_setup" can be 0 or 1.
 # 0 is the default value, means setup by vm-scalability itself.
@@ -18,8 +19,9 @@
 
 . $LKP_SRC/lib/reproduce-log.sh
 . $LKP_SRC/lib/debug.sh
+. $LKP_SRC/lib/run.sh
 
-log_eval "cd $BENCHMARK_ROOT/vm-scalability" || die "no $BENCHMARK_ROOT/vm-scalability"
+cd_benchmark
 
 [ -n "$runtime" ] || runtime=300
 [ -n "$pre_setup" ] || pre_setup=0
@@ -34,6 +36,7 @@ export SYNC_FREE=$sync_free
 export BIND_CPU=$bind_cpu
 export REPEAT_COUNT=$repeat
 export DELAY=$cpu_delay
+export TIMED_WP=$timed_wp
 
 echo 1		> /proc/sys/vm/overcommit_memory
 echo $((1<<30)) > /proc/sys/vm/max_map_count
@@ -52,23 +55,23 @@ set_def_unit_size()
 {
 	if [ "${test#*shm}" != "$test" ]; then
 		if [ "${test#*lru}" != "$test" ]; then
-			unit_size=$(( shm_size / 2  ))
+			unit_size=$(( shm_size / 2 ))
 		else
-			unit_size=$(( shm_size * nr_cpu / 2  ))
+			unit_size=$(( shm_size * nr_cpu / 2 ))
 		fi
 	else
-		unit_size=$(( mem / 2  ))
+		unit_size=$(( mem / 2 ))
 	fi
 }
 
 set_repeat_count()
 {
-	size=$(( size * nr_node  ))
+	size=$(( size * nr_node ))
 	if [ -z "$unit_size" ]; then
 		set_def_unit_size
 	fi
-	[ "$unit_size" -gt "$size" ] && unit_size=$(( size  ))
-	repeat=$(( size / unit_size  ))
+	[ "$unit_size" -gt "$size" ] && unit_size=$(( size ))
+	repeat=$(( size / unit_size ))
 	echo "repeat count: $repeat"
 }
 

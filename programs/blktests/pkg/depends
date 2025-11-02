@@ -1,6 +1,9 @@
 blktrace
 bsdextrautils
 build-essential
+dosfstools
+e2fsprogs
+fdisk
 fio
 gawk
 git
@@ -24,7 +27,7 @@ librdmacm1
 libsqlite3-0
 libssl-dev
 libtasn1-6
-libtirpc3
+libtirpc
 multipath-tools
 nbd-client
 nbd-server

@@ -1,9 +1,9 @@
 suite: stress-ng
 testcase: stress-ng
 category: benchmark
- 
+
 nr_threads: 100%
- 
+
 testtime:
   - 60s
 
@@ -17,6 +17,7 @@ stress-ng:
     - heapsort
     - hrtimers
     - hsearch
+    - hyperbolic
     - icache
     - icmp-flood
     - idle-page
@@ -38,7 +39,6 @@ stress-ng:
     - led
     - list
     - llc-affinity
-    - loadavg
     - lockbus
     - lockmix
     - logmath
@@ -56,7 +56,6 @@ stress-ng:
     - memfd
     - memhotplug
     - memrate
-    - memthrash
     - mergesort
     - min-nanosleep
     - mincore
@@ -68,7 +67,8 @@ stress-ng:
     - mmapfiles
     - mmapfixed
     - mmapfork
-    - mmapmany
+    - mmaprandom
+    - mmaptorture
     # - module # require open RUNTIME_TESTING_MENU and TEST_LKM
     - monte-carlo
     - mpfr
@@ -84,8 +84,25 @@ stress-ng:
     - mutex
 
 ---
+nr_threads: 20%
+
+stress-ng:
+  test:
+    - loadavg
+    - mmapmany
+
+---
 nr_threads: 50%
 
 stress-ng:
   test:
+    - memthrash
+
+---
+stress-ng:
+  test:
+    - mmapcow
     - mmaphuge
+
+oom-killer:
+  ignored: 1

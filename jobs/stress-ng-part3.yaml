@@ -13,17 +13,18 @@ stress-ng:
     - netdev
     - netlink-proc
     - netlink-task
+    - ng
     - nice
     - nop
     - "null"
     - numa
-    - oom-pipe
     - opcode
     - pagemove
     - pageswap
     - pci
     - personality
     - peterson
+    - physmmap
     - physpage
     - pidfd
     - ping-sock
@@ -38,7 +39,9 @@ stress-ng:
     - prime
     - prio-inv
     - priv-instr
+    - pseek
     - pthread
+    - ptr-chase
     - ptrace
     - pty
     - qsort
@@ -65,3 +68,10 @@ stress-ng:
     - rotate
     - rseq
     - rtc
+
+---
+nr_threads: 50%
+
+stress-ng:
+  test:
+    - oom-pipe

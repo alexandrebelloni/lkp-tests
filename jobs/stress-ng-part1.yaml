@@ -25,27 +25,30 @@ stress-ng:
     - bsearch
     - bubblesort
     - cache
-    - cachehammer
     - cacheline
     - cap
     - cgroup
     - chroot
+    - chyperbolic
     - clock
-    - clone
     - close
     - context
     - cpu
     - cpu-online
+    - cpu-sched
     - crypt
+    - ctrig
     - cyclic
     - daemon
-    - dccp
     - dekker
     - dev
     - dev-shm
+    - dfp
     - dynlib
-    # - eigen
+    - easy-opcode
     - efivar
+    # - eigen
+    - eigen-ops
     - enosys
     - epoll
     - exec
@@ -54,15 +57,15 @@ stress-ng:
     - factor
     - far-branch
     - fault
+    - fd-abuse
     - fd-fork
     - fd-race
     - fibsearch
     - fifo
+    - filerace
     - flipflop
-    - flushcache
     - fma
     - fork
-    - forkheavy
     - fp
     - fp-error
     - fractal
@@ -85,3 +88,20 @@ stress-ng:
 # stress-ng:
 #   test:
 #     - env
+
+---
+nr_threads: 50%
+
+stress-ng:
+  test:
+    - clone
+
+---
+stress-ng:
+  test:
+    - cachehammer
+    - flushcache
+    - forkheavy
+
+oom-killer:
+  ignored: 1

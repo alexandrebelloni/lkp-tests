@@ -7,18 +7,24 @@ license=('GPL')
 source=('https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git')
 md5sums=('SKIP')
 
+. $LKP_SRC/lib/env.sh
+. $LKP_SRC/lib/tests/pkgbuild.sh
+
+prepare()
+{
+	prepare_benchmark_path
+}
+
 build()
 {
-	cd $srcdir/linux/tools/perf
+	cd_src_pkg_dir linux/tools/perf
 
 	# NO_JEVENTS=1 to support python older than 3.6
 	# NO_LIBTRACEEVENT=1 to support the distributions which have no libtraceevent
-	PATH=$BUILD_DIR:$PATH NO_JEVENTS=1 NO_LIBTRACEEVENT=1 make
+	NO_JEVENTS=1 NO_LIBTRACEEVENT=1 make
 }
 
 package()
 {
-	benchmark_path="${pkgdir}/lkp/benchmarks/${pkgname}"
-	mkdir -p $benchmark_path
-	cp -af $srcdir/linux/tools/perf/perf $benchmark_path
+	pack_contents $srcdir/linux/tools/perf/perf $benchmark_path
 }

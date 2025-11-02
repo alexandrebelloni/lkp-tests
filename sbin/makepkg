@@ -274,7 +274,7 @@ get_url() {
 
 # extract the protocol from a source entry - return "local" for local sources
 get_protocol() {
-	if [[ $1 =~ \.git ]]; then
+	if [[ $1 =~ \.git$ || $1 =~ \.git# ]]; then
 		printf "%s\n" "git"
 	elif [[ $1 = *://* ]]; then
 		# strip leading filename
@@ -1726,28 +1726,37 @@ run_patch_source()
 
 patch_source()
 {
-	echo "PWD=$PWD, startdir=$startdir, pkgname=$pkgname, srcdir=$srcdir"
+	_patch_source
+}
+
+# shellcheck disable=SC2120
+_patch_source()
+{
+	echo "$FUNCNAME: PWD=$PWD, startdir=$startdir, pkgname=$pkgname, srcdir=$srcdir"
+
+	local item_name=${1:-$pkgname}
 
 	local patches=$(ls $startdir/*.patch 2>/dev/null)
-	[ -z "$patches" ] && return 0
+	[[ -z "$patches" ]] && return 0
 	echo "patches="$patches
 
 	ls -lrt ${srcdir}
 	cd "${srcdir}"
 
 	local dir
-	local item=$(find . -maxdepth 1 -mindepth 1 -name "$pkgname")
-	if [ -d "$item" ]; then
+	local item=$(find . -maxdepth 1 -mindepth 1 -name "$item_name")
+	if [[ -d "$item" ]]; then
 		dir="$item"
-	elif [ -f "$item" ]; then
+	elif [[ -f "$item" ]]; then
 		dir=$(dirname $(realpath "$item"))
 	else
 		need_patching=1
 		return
 	fi
+
 	echo "item=$item, dir=$dir"
 
-	if [ -n "$dir" ]; then
+	if [[ -n "$dir" ]]; then
 		cd "$dir"
 		for patch in $patches; do
 			echo "$FUNCNAME: patch $patch"
@@ -3902,10 +3911,11 @@ elif (( !REPKG )); then
 		basever=$(get_full_version)
 		check_build_status
 	fi
-	run_patch_source
 	if (( PREPAREFUNC )); then
 		run_prepare
 	fi
+
+	run_patch_source
 fi
 
 if (( NOBUILD )); then

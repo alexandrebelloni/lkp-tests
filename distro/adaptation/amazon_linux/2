@@ -1,0 +1,37 @@
+autopoint: gettext-devel
+btrfs-tools: btrfs-progs
+libbabeltrace-ctf1:
+libbabeltrace-dev:
+libbsd-dev:
+libbsd0:
+libdw-dev: libdwarf-devel
+libelf-dev: elfutils-libelf-devel
+libgles2-mesa: mesa-libGLES
+libmariadb3:
+libobjc-7-dev: libobjc
+libopencryptoki0: opencryptoki-libs
+libpng12-dev: libpng12-devel
+libstdc++-7-dev:
+libtsan0:
+libvirt-clients: libvirt-client
+libvirt-daemon-system: libvirt-client libvirt-daemon
+libvirt-dev: libvirt-devel
+libzstd-dev: zlib-devel
+mysql-server: mariadb
+network-manager: NetworkManager
+openbsd-inetd: xinetd
+pkg-config: pkgconfig
+pxzperl-modules-5: perl-CPAN
+python-numpy: numpy
+python-pkg-resources: python-setuptools
+qemu-utils: qemu-img
+rstatd: rusers-server
+rt-tests: numactl-devel
+rusersd: rusers-server rusers
+sg3-utils: sg3_utils
+stress-ng:
+tshark: wireshark
+update-inetd: xinetd
+wireless-regdb: crda
+wpasupplicant: wpa_supplicant
+xutils-dev: imake xorg-x11-util-macros

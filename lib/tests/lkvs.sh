@@ -3,17 +3,35 @@
 . $LKP_SRC/lib/debug.sh
 . $LKP_SRC/lib/reproduce-log.sh
 . $LKP_SRC/lib/env.sh
+. $LKP_SRC/lib/run.sh
 
 build_libipt()
 {
-	cd $BENCHMARK_ROOT/$testcase/libipt && cmake . && make install
+	cd_benchmark $suite/libipt
+
+	cmake . && make install
+}
+
+build_accel_config()
+{
+	cd_benchmark $suite/lkvs/BM/tools/idxd-config
+
+	log_cmd ./autogen.sh 2>&1 || {
+		echo "accel_config autogen fail"
+		return 1
+	}
+
+	log_cmd ./configure CFLAGS='-g -O2' --prefix=/usr --sysconfdir=/etc --libdir=/usr/lib64 --enable-test=yes
+	log_cmd make && make install
+
+	return 0
 }
 
 build_lkvs_tools()
 {
-	log_cmd cd $BENCHMARK_ROOT/$testcase/lkvs/BM/tools || return
+	cd_benchmark $suite/lkvs/BM/tools
 
-	log_cmd make --keep-going || {
+	log_cmd make --keep-going 2>&1 || {
 		echo "tools make fail"
 		return 1
 	}
@@ -25,20 +43,22 @@ build_lkvs()
 {
 	build_lkvs_tools || return
 
-	[[ -f $BENCHMARK_ROOT/$testcase/lkvs/BM/$test/Makefile ]] || return 0
+	# BM/dsa need accel-config tool
+	[[ $test = dsa ]] && build_accel_config
 
-	cd $BENCHMARK_ROOT/$testcase/lkvs/BM/$test || return
+	# only BM/pt needs the 3rd party library libipt
+	[[ $test = pt ]] && build_libipt
 
-	if [[ $test = workload-xsave ]]; then
-		log_cmd mkdir build
-		log_cmd cd build
-		log_cmd cmake ..
-	fi
+	[[ -f $BENCHMARK_ROOT/$suite/lkvs/BM/$test/Makefile ]] || return 0
 
-	log_cmd make --keep-going || {
+	cd_benchmark $suite/lkvs/BM/$test
+
+	log_cmd make --keep-going 2>&1 || {
 		echo "$test make fail"
 		return 1
 	}
+
+	[[ $test = ras ]] && log_cmd make install
 
 	return 0
 }
@@ -66,8 +86,10 @@ runtests()
 {
 	# for glxgears on centos, which is located at /usr/lib64/mesa/glxgears
 	export PATH="$PATH:/usr/lib64/mesa"
+	# libipt.so.2 is installed in /usr/local/lib
+	export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 
-	cd $BENCHMARK_ROOT/$testcase/lkvs/BM || return
+	cd_benchmark $suite/lkvs/BM
 
 	if [[ $(type -t "fixup_${test//-/_}") =~ (alias|function) ]]; then
 		fixup_${test//-/_} || return
@@ -83,13 +105,6 @@ runtests()
 			cstate-server)
 				log_cmd ./runtests -f cstate/tests-server
 				;;
-			fred)
-				log_cmd insmod fred/fred_test_driver.ko
-				# No doc about how to get the test result after loading the module
-				;;
-			guest-test)
-				log_cmd ./runtests -f guest-test/guest.test_launcher.sh
-				;;
 			prefetchi)
 				log_cmd prefetchi/prefetchi
 				;;
@@ -102,11 +117,6 @@ runtests()
 			th)
 				log_cmd ./runtests -c "th/th_test 1"
 				log_cmd ./runtests -c "th/th_test 2"
-				;;
-			workload-xsave)
-				log_cmd cd $test/build || die "fail to cd build dir"
-				local available_workloads=$(./yogini 2>&1 | grep "Available workloads" | cut -d: -f 2 | xargs)
-				log_cmd ../start_test.sh -1 100 $available_workloads
 				;;
 			topology-client)
 				log_cmd ./runtests -f topology/tests-client

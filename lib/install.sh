@@ -16,7 +16,7 @@ sync_distro_sources()
 		else
 			yum update
 		fi ;;
-	redhat) yum update ;;
+	redhat|rocky) yum update ;;
 	archlinux) yay -Sy --needed;;
 	opensuse)
 		zypper update ;;
@@ -38,15 +38,15 @@ adapt_package()
 # There are two kinds of packages, packages provided by distribution and packages installed by makepkg
 # The priority for package adaptation is as follow:
 # - adaptation by makepkg, via $LKP_SRC/distro/adaptation-pkg/$distro
-# - adaptation by distro version explicitly, via $LKP_SRC/distro/adaptation/$distro-$_system_version
-# - adaptation by distro explicitly, via $LKP_SRC/distro/adaptation/$distro
+# - adaptation by distro version explicitly, via $LKP_SRC/distro/adaptation/$distro/$_system_version
+# - adaptation by distro explicitly, via $LKP_SRC/distro/adaptation/$distro/default
 # - default to input package name, not found in above
 adapt_packages()
 {
 	local distro_file distro_ver_file
 	if [ -z "$PKG_TYPE" ]; then
-		distro_ver_file="$LKP_SRC/distro/adaptation/$distro-$_system_version"
-		distro_file="$LKP_SRC/distro/adaptation/$distro"
+		distro_ver_file="$LKP_SRC/distro/adaptation/$distro/$_system_version"
+		distro_file="$LKP_SRC/distro/adaptation/$distro/default"
 	else
 		distro_file="$LKP_SRC/distro/adaptation-$PKG_TYPE/$distro"
 	fi
@@ -136,16 +136,28 @@ map_python_packages()
 	#	debian 11 and higher version source anymore
 	#	ubuntu 20.04 and higher version source anymore
 	case "$distro-$_system_version" in
+		amazon_linux-2023)
+			map_python2_to_python3
+			;;
 		debian-1[1-9]*|debian-trixie_sid|debian-bookworm_sid)
 			map_python2_to_python3
 			;;
 		ubuntu-2[0-9].*)
 			map_python2_to_python3
 			;;
-		fedora-[3][8-9]*)
+		fedora-[3][8-9]*|fedora-41)
 			map_python2_to_python3
 			;;
 		centos-[9]*)
+			map_python2_to_python3
+			;;
+		opensuse-*)
+			map_python2_to_python3
+			;;
+		rocky-[9]*)
+			map_python2_to_python3
+			;;
+		oracle-[9]*)
 			map_python2_to_python3
 			;;
 	esac
@@ -205,8 +217,7 @@ get_pkg_dir()
 {
 	local pkg=$1
 
-	local pkg_dir="$LKP_SRC/pkg/$pkg"
-	[ -d "$pkg_dir" ] || pkg_dir="$LKP_SRC/programs/$pkg/pkg"
+	local pkg_dir="$LKP_SRC/programs/$pkg/pkg"
 	[ -d "$pkg_dir" ] && echo $pkg_dir
 }
 

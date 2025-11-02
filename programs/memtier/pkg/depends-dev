@@ -1,1 +1,4 @@
-libevent-openssl-2
+libevent-dev
+libevent-openssl
+libpcre3-dev
+zlib1g-dev

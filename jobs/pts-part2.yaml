@@ -1,0 +1,502 @@
+suite: pts
+testcase: pts
+category: benchmark
+
+need_memory: 8G
+
+pts:
+  - test:
+    - amg-1.1.0
+    - phpbench-1.1.6
+    - pjdfstest-1.0.1
+    - postmark-1.1.2
+    - povray-1.2.1
+    - pybench-1.1.3
+    - qe-1.3.1
+    - rays1bench-1.0.0
+    - rbenchmark-1.0.3
+    - remhos-1.0.0
+    - rnnoise-1.0.2
+    - rust-prime-1.0.0
+    - securemark-1.0.0
+    - smallpt-1.2.1
+    - sqlite-speedtest-1.0.1
+    - stockfish-1.4.0
+    - sudokut-1.0.1
+    - sunflow-1.1.3
+    - swet-1.0.0
+    - synthmark-1.0.1
+    - system-decompress-bzip2-1.0.2
+    - system-decompress-xz-1.0.2
+    - tachyon-1.3.0
+    - tinymembench-1.0.2
+    - tjbench-1.2.0
+    - tscp-1.2.2
+    - ttsiod-renderer-1.7.0
+    - unpack-firefox-1.0.0
+    - unpack-linux-1.2.0
+    - xsbench-1.0.0
+    - brl-cad-1.6.0
+    - build2-1.3.0
+
+  - test: primesieve-1.9.0
+    option_a:
+      - 1 # 1e12 [Quickest]
+      # - 2 # 1e13 [Useful for higher core count systems]
+
+  - test: polyhedron-1.0.1
+    option_a:
+      - ac
+      - aermod
+      # - air
+      # - capacita
+      # - channel2
+      # - doduc
+      # - fatigue2
+      # - gas_dyn2
+      # - induct2
+      # - linpk
+      # - mdbx
+      # - mp_prop_design
+      # - protein
+      # - rnflow
+      # - test_fpu2
+      # - tfft2
+
+  - test: palabos-1.0.0
+    option_a:
+      # - 100
+      # - 400
+      - 500
+      # - 1000
+      # - 4000
+
+  - test: pyhpc-3.0.0
+    option_a:
+      - CPU
+      # - GPU
+    option_b:
+      # - Aesara # The test run did not produce a result.
+      - Numpy
+      # - JAX # The test run did not produce a result.
+      # - Numba # The test run did not produce a result.
+      # - PyTorch # The test run did not produce a result.
+      # - TensorFlow # The test run did not produce a result.
+    option_c:
+      - 16384
+      - 65536
+      - 262144
+      - 1048576
+      - 4194304
+    option_d:
+      - Equation of State
+      - Isoneutral Mixing
+
+  - test: smhasher-1.1.0
+    option_a:
+      - wyhash
+      # - t1ha2_atonce
+      # - Spooky32
+      # - fasthash32
+      # - SHA3-256
+      # - t1ha0_aes_avx2 x86_64  [Requires AVX2]
+      # - MeowHash x86_64 AES-NI [Requires x86_64 AES-NI]
+      # - FarmHash32 x86_64 AVX  [Requires x86_64 SSE4/AVX]
+      # - FarmHash128
+
+  - test: rabbitmq-1.1.1
+    option_a:
+      - Simple 2 Publishers + 4 Consumers
+      # - 10 Queues, 100 Producers, 100 Consumers
+      # - 60 Queues, 100 Producers, 100 Consumers
+      # - 120 Queues, 400 Producers, 400 Consumers
+      # - 200 Queues, 400 Producers, 400 Consumers
+
+  - test: srsran-2.1.0
+    option_a:
+      - 1 # PUSCH Processor Benchmark, Throughput Total
+      # - 2 # PUSCH Processor Benchmark, Throughput Thread
+      # - 3 # Downlink Processor Benchmark
+
+  - test: stargate-1.1.0
+    option_a: # Sample Rate
+      - 1 # 44100  [Default]
+      # - 2 # 480000
+      # - 3 # 96000  [More CPU Intensive]
+      # - 4 # 192000 [Highest Quality, Most CPU Intensive]
+    option_b: # Buffer Size
+      - 512
+      # - 1024
+
+  - test: quantlib-1.2.0
+    option_a: # Configuration
+      - Single-Threaded
+      - Multi-Threaded
+
+  - test: pennant-1.1.0
+    option_a:
+      - leblancbig
+      - sedovbig
+
+  - test: perf-bench-1.0.5
+    option_a:
+      - Sched Pipe
+      # - Memcpy 1MB
+      # - Memset 1MB
+      # - Syscall Basic
+      # - Futex Hash
+      # - Futex Lock-Pi
+      # - Epoll Wait
+
+  - test: perl-benchmark-1.0.1
+    option_a:
+      - Pod2html
+      - Interpreter
+
+  - test: php-1.0.0
+    option_a:
+      - Zend bench
+      - Zend micro_bench
+
+  - test: polybench-c-1.2.0
+    option_a:
+      - 3 Matrix Multiplications
+      - Correlation Computation
+      - Covariance Computation
+
+  - test: radiance-1.0.0
+    option_a:
+      - Serial
+      - SMP Parallel
+
+  - test: redis-1.4.0
+    option_a:
+      - SET
+      - GET
+      - LPUSH
+      - LPOP
+      - SADD
+    option_b:
+      - 50
+      # - 500
+      # - 1000
+
+  - test: rocksdb-1.5.0
+    option_a:
+      - Sequential Fill
+      - Random Fill
+      - Random Fill Sync
+      - Random Read
+      - Read While Writing
+
+  - test: schbench-1.1.0
+    option_a: # message threads
+      - 2
+      # - 4
+      # - 6
+      # - 8
+      # - 16
+      - 32
+    option_b: # workers per message thread
+      - 2
+      # - 4
+      # - 6
+      # - 8
+      # - 16
+      # - 24
+      - 32
+
+  - test: qmcpack-1.7.0
+    option_a: # Input
+      - simple-H2O
+      # - Li2_STO_ae
+      # - FeCO6_b3lyp_gms
+      # - O_ae_pyscf_UHF
+      # - LiH_ae_MSD
+      # - H4_ae
+
+  - test: scimark2-1.3.2
+    option_a:
+      - Composite
+      - Fast Fourier Transform
+      - Jacobi Successive Over-Relaxation
+      - Monte Carlo
+      - Sparse Matrix Multiply
+      - Dense LU Matrix Factorization
+
+  - test: sockperf-1.1.0
+    option_a:
+      - Latency Under Load
+      - Latency Ping Pong
+      - Throughput
+
+  - test: speedb-1.0.1
+    option_a: # Test
+      - Sequential Fill
+      # - Random Fill
+      # - Random Fill Sync
+      # - Random Read
+      # - Read While Writing
+      # - Read Random Write Random
+      # - Update Random
+
+  - test: sqlite-2.2.0
+    option_a: # Threads / Copies
+      - 1 # 1
+      # - 2 # 2
+      # - 3 # 4
+      # - 4 # 8
+      - 5 # 12
+
+  - test: stress-ng-1.11.0
+    option_a:
+      - CPU Stress
+      - Crypto
+      - Memory Copying
+      - Glibc Qsort Data Sorting
+      - Glibc C String Functions
+      - Vector Math
+      - Matrix Math
+      - Forking
+      - System V Message Passing
+      - Semaphores
+      - Socket Activity
+      - Context Switching
+      - Atomic
+      - CPU Cache
+      - Malloc
+      - MEMFD
+      - MMAP
+      - NUMA
+      - x86_64 RdRand
+      - SENDFILE
+      - IO_uring
+      - Futex
+      - Mutex
+      - Function Call
+      - Poll
+      - Hash
+      - Pthread
+      - Zlib
+      - Floating Point
+      - Fused Multiply-Add
+      - Pipe
+      - Matrix 3D Math
+      - AVL Tree
+      - Vector Floating Point
+      - Vector Shuffle
+      - Wide Vector Math
+      - AVX-512 VNNI
+      - Mixed Scheduler
+
+  - test: sysbench-1.1.0
+    option_a:
+      - CPU
+      - RAM / Memory
+
+  - test: systemd-boot-total-1.0.6
+    option_a:
+      - Total
+      - Userspace
+      - Kernel
+      # - Loader # The test run did not produce a result.
+      # - Firmware # The test run did not produce a result.
+
+  - test: tiobench-1.3.1
+    option_a:
+      - Write
+      - Random Write
+      - Read
+      - Random Read
+    option_b:
+      - 32MB
+      - 64MB
+      # - 128MB
+      # - 256MB
+    option_c: # thread count
+      - 4
+      - 8
+      # - 16
+      # - 32
+
+  - test: tungsten-1.0.0
+    option_a:
+      - Hair
+      # - Water Caustic
+      # - Non-Exponential
+      # - Volumetric Caustic
+
+  - test: vpxenc-3.2.0
+    option_a:
+      - 1 # Speed 5 [Fastest - Default]
+      - 2 # Speed 0 [Slowest]
+    option_b:
+      - Bosphorus 1080p
+      - Bosphorus 4K
+
+  - test: astcenc-1.6.0
+    option_a:
+      - Medium
+      - Thorough
+      - Exhaustive
+
+  - test: avifenc-1.4.1
+    option_a:
+      # - 1 # 0            [Slowest]
+      # - 2 # 2            [Slow]
+      # - 3 # 6            [Default]
+      - 4 # 6, Lossless  [Default Speed + Lossless]
+      # - 5 # 10           [Fastest]
+      # - 6 # 10, Lossless [Fastest]
+
+  - test: basis-1.2.0
+    option_a:
+      - ETC1S Level 1
+      - ETC1S Level 3
+      - UASTC Level 0
+      - UASTC Level 2
+      - UASTC Level 3
+
+  - test: cpuminer-opt-1.8.0
+    option_a:
+      - 1 # scrypt
+      - 2 # Triple SHA-256, Onecoin
+      # - 3 # Quad SHA-256, Pyrite
+      # - Myriad-Groestl
+      # - Magi (XMG)
+      # - Blake-2 S
+      # - Garlicoin
+      # - Ringcoin (RNG)
+      # - Deepcoin
+      # - Skeincoin
+      # - LBC, LBRY Credits
+      # - x20r
+
+  - test: incompact3d-2.0.2
+    option_a:
+      - input.i3d 129 Cells Per Direction [Intended For Small Systems]
+      - input.i3d 193 Cells Per Direction
+      # - X3D-benchmarking input.i3d        [Requires ~96GB of Available RAM]
+
+  - test: intel-mpi-1.0.1
+    option_a:
+      - IMB-MPI1 PingPong
+      - IMB-MPI1 Sendrecv
+      - IMB-MPI1 Exchange
+      - IMB-P2P PingPong
+
+  - test: libgav1-1.2.1
+    option_a:
+      - Summer Nature 1080p
+      - Summer Nature 4K
+      - Chimera 1080p
+      - Chimera 1080p 10-bit
+
+  - test: ncnn-1.5.0
+    option_a:
+      - CPU
+      - Vulkan GPU
+
+  - test: toybrot-1.2.0
+    option_a:
+      - OpenMP
+      - C++ Tasks
+      - C++ Threads
+      - TBB
+
+  - test: xmrig-1.2.0
+    option_a:
+      - 1 # Monero                 [Default]
+      - Wownero
+      - CryptoNight-Femto UPX2
+      - CryptoNight-Heavy
+      - KawPow
+      - GhostRider
+
+  - test: quicksilver-1.0.0
+    option_a:
+      - CORAL2 P1
+      - CORAL2 P2
+      - CTS2
+
+  - test: t-test1-1.0.1
+    option_a:
+      - 1
+      - 2
+
+  - test: webp-1.2.0
+    option_a:
+      - 1 # Default
+      - 2 # Quality 100
+      - 3 # Quality 100, Highest Compression
+      - 4 # Quality 100, Lossless
+      - 5 # Quality 100, Lossless, Highest Compression
+
+  - test: pjsip-1.0.1
+    option_a:
+      - 1 # OPTIONS, Stateful
+      - 2 # OPTIONS, Stateless
+      - 3 # INVITE             [Call Performance]
+
+  - test: tnn-1.1.0
+    option_a:
+      - DenseNet
+      - MobileNet v2
+      - SqueezeNet v1.1
+      - SqueezeNet v2
+
+  - test: viennacl-1.1.0
+    option_a:
+      - OpenCL BLAS
+      - CPU BLAS
+
+  - test: toktx-1.0.1
+    option_a:
+      - Zstd Compression 9
+      - Zstd Compression 19
+      - UASTC 3
+      - UASTC 3  + Zstd Compression 19
+      - UASTC 4  + Zstd Compression 19
+
+  - test: simdjson-2.0.1
+    option_a:
+      - PartialTweets
+      - LargeRandom
+      - Kostya
+      - DistinctUserID
+      - TopTweet
+
+  - test: pmbench-1.0.2
+    option_a:
+      - 1 # 1
+      - 2 # 2
+      - 3 # 4
+      - 4 # 8
+      - 5 # 16
+      - 6 # 32
+      - 7 # 64
+      - 8 # 128
+    option_b:
+      - 100% Writes
+      - 50%
+      - 80% Reads 20% Writes
+      - 100% Reads
+
+  - test: uvg266-1.0.0
+    option_a:
+      - Bosphorus 1080p
+      - Bosphorus 4K
+    option_b:
+      - 1 #  Slow
+      - 2 #  Medium     [Default]
+      - 3 #  Very Fast
+      - 4 #  Super Fast
+      - 5 #  Ultra Fast
+
+  - test: vvenc-1.9.1
+    option_a:
+      - Bosphorus 1080p
+      - Bosphorus 4K
+    option_b:
+      - Fast
+      - Faster

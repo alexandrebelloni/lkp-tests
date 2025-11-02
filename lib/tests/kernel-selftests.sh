@@ -92,7 +92,7 @@ prepare_for_bpf()
 			#  CLNG-BPF [test_maps] bpf_iter_task_vma.o
 			# /bin/sh: 1: ./tools/bpf/resolve_btfids/resolve_btfids: not found
 			cd $linux_selftests_dir &&
-			make -j${nr_cpu} -C tools/bpf/resolve_btfids &&
+			make -j${nr_cpu} -C tools/bpf/resolve_btfids 2>&1 &&
 			mkdir -p $linux_headers_mod_dirs/tools/bpf/resolve_btfids &&
 			cp tools/bpf/resolve_btfids/resolve_btfids $linux_headers_mod_dirs/tools/bpf/resolve_btfids/
 		)
@@ -101,9 +101,6 @@ prepare_for_bpf()
 
 prepare_for_commands()
 {
-	export PATH=/lkp/benchmarks/kernel-selftests/kernel-selftests/iproute2-next/sbin:$PATH
-	export PATH=$BENCHMARK_ROOT/kernel-selftests/kernel-selftests/dropwatch/bin:$PATH
-
 	# temporarily workaround compile error on gcc-6
 	has_cmd gcc-5 && log_cmd ln -sf /usr/bin/gcc-5 /usr/bin/gcc
 	# fix cc: command not found
@@ -214,6 +211,11 @@ fixup_hid()
 	ulimit -n 102400
 }
 
+fixup_sched_ext()
+{
+	prepare_for_bpf
+}
+
 fixup_net()
 {
 	prepare_for_bpf
@@ -223,11 +225,6 @@ fixup_net()
 	log_cmd make -j${nr_cpu} -C bpf 2>&1
 
 	skip_standalone_net_tests
-
-	# v4.18-rc1 introduces fib_tests.sh, which doesn't have execute permission
-	# Warning: file fib_tests.sh is not executable
-	# Warning: file test_ingress_egress_chaining.sh is not executable
-	chmod +x net/*.sh
 
 	ulimit -l 10240
 	modprobe -q fou
@@ -242,7 +239,7 @@ fixup_net()
 	[[ $test = "fib_nexthops.sh" ]] && echo "timeout=3600" >> $group/settings
 
 	[[ -d ../../net/ynl ]] && {
-		log_cmd make -j${nr_cpu} -C ../../net/ynl || return
+		log_cmd make -j${nr_cpu} -C ../../net/ynl 2>&1 || return
 	}
 
 	export CCINCLUDE="-I../bpf/tools/include"
@@ -352,24 +349,25 @@ cleanup_for_firmware()
 
 fixup_memfd()
 {
-	# at v4.14-rc1, it introduces run_tests.sh, which doesn't have execute permission
-	# here is to fix the permission
-	[[ -f memfd/run_tests.sh ]] && {
-		[[ -x memfd/run_tests.sh ]] || chmod +x memfd/run_tests.sh
-	}
-
 	# before v4.13-rc1, we need to compile fuse_mnt first
 	# check whether there is target "fuse_mnt" at Makefile
 	grep -wq '^fuse_mnt:' memfd/Makefile || return 0
-	make fuse_mnt -C memfd
+	make fuse_mnt -C memfd 2>&1
+}
+
+build_bpftool()
+{
+	log_cmd make -j${nr_cpu} -C ../../../tools/bpf/bpftool 2>&1 || return 2
+	log_cmd make install -C ../../../tools/bpf/bpftool 2>&1 || return 2
+
+	# tools/testing/selftests/bpf/tools/sbin/bpftool
+	export PATH=$linux_selftests_dir/tools/testing/selftests/bpf/tools/sbin:$PATH
 }
 
 fixup_bpf()
 {
 	prepare_for_bpf
 
-	log_cmd make -j${nr_cpu} -C ../../../tools/bpf/bpftool 2>&1 || return
-	log_cmd make install -C ../../../tools/bpf/bpftool 2>&1 || return
 	type ping6 && {
 		sed -i 's/if ping -6/if ping6/g' bpf/test_skb_cgroup_id.sh 2>/dev/null
 		sed -i 's/ping -${1}/ping${1%4}/g' bpf/test_sock_addr.sh 2>/dev/null
@@ -391,8 +389,7 @@ fixup_bpf()
 		sed -i 's/\/redirect_map_2/\/xdp_redirect_map_2/g' bpf/test_xdp_veth.sh
 	}
 
-	# tools/testing/selftests/bpf/tools/sbin/bpftool
-	export PATH=$linux_selftests_dir/tools/testing/selftests/bpf/tools/sbin:$PATH
+	build_bpftool
 }
 
 fixup_kmod()
@@ -466,20 +463,18 @@ fixup_kvm()
 	lsmod | grep -q 'kvm_intel' || modprobe kvm_intel
 }
 
-fixup_damon()
+prepare_for_selftest_mfs()
 {
-	# Warning: file debugfs_attrs.sh is not executable
-	# Warning: file damos_apply_interval.py is not executable
-	chmod +x damon/*.sh damon/*.py
-}
-
-prepare_for_selftest()
-{
-	if [[ "$group" =~ ^net ]]; then
+	# kvm Makefile doesn't include lib.mk
+	if [[ "$group" =~ ^net || "$group" = kvm ]]; then
 		selftest_mfs=$(ls -d $group/Makefile)
 	else
 		selftest_mfs=$(find $group -name Makefile)
+		# assume the Makefile is a valid make TARGETS if including lib.mk
+		selftest_mfs=$(echo "$selftest_mfs" | xargs -r grep -l '/lib.mk')
 	fi
+
+	[ -n "$selftest_mfs" ] || die "empty selftest_mfs"
 }
 
 fixup_cpufreq()
@@ -524,9 +519,11 @@ fixup_mm()
 		[[ $iterations -le 0 || ($nr_threads != "\$NUM_CPUS" && $nr_threads -le 0) ]] && die "Paramters: iterations or nr_threads must > 0"
 		sed -i 's/^STRESS_PARAM="nr_threads=$NUM_CPUS test_repeat_count=20"/STRESS_PARAM="nr_threads='$nr_threads' test_repeat_count='$iterations'"/' mm/test_vmalloc.sh
 	fi
+}
 
-	# vm selftests may needs to run for more than 150s on some specific platforms and exceeds the default timeout 45s
-	echo 'timeout=600' > mm/settings
+fixup_intel_pstate()
+{
+	echo 'timeout=900' >> $group/settings
 }
 
 fixup_x86()
@@ -568,21 +565,32 @@ fixup_tc_testing()
 	# newer tc output: action order 1: bpf action.o:[action-ok] id 64 name  tag bcf7977d3b93787c jited default-action pipe
 	# upstream commit: https://git.kernel.org/netdev/net/c/ac2944abe4d7
 	sed -i 's/\[0-9\]\* tag/[0-9].* tag/g' tc-testing/tc-tests/actions/bpf.json
-	# As description of tdc_config.py, we can replace our own tc and ip
-	# $ grep sbin/tc -B1 tdc_config.py
-	#  # Substitute your own tc path here
-	#  'TC': '/sbin/tc',
-	if [ -e /lkp/benchmarks/kernel-selftests/kernel-selftests/iproute2-next/sbin/tc ]; then
-		sed -i s,/sbin/tc,/lkp/benchmarks/kernel-selftests/kernel-selftests/iproute2-next/sbin/tc,g tc-testing/tdc_config.py
-		sed -i s,/sbin/ip,/lkp/benchmarks/kernel-selftests/kernel-selftests/iproute2-next/sbin/ip,g tc-testing/tdc_config.py
-	fi
 
 	modprobe netdevsim
 }
 
+fixup_non_executable_script()
+{
+	find "$1" -type f \( -name "*.sh" -o -name "*.py" \) ! -executable -exec chmod +x {} \;
+}
+
+fixup_drivers_net_bonding()
+{
+	# selftests: drivers/net/bonding: bond-break-lacpdu-tx.sh
+	# ./bond-break-lacpdu-tx.sh: 26: source: not found
+	sed -i 's/bin\/sh/bin\/bash/' drivers/net/bonding/bond-break-lacpdu-tx.sh
+}
+
+fixup_drivers_net()
+{
+	prepare_for_bpf
+
+	# drivers/net/xdp.py calls bpftool
+	build_bpftool
+}
+
 build_tools()
 {
-
 	make allyesconfig		|| return
 	make prepare			|| return
 	# install cpupower command
@@ -630,10 +638,12 @@ fixup_test_group()
 {
 	local group=$1
 
-	if [[ "$group" = "tc-testing" ]]; then
-		fixup_tc_testing || return
-	elif [[ $(type -t "fixup_${group//\//_}") = function ]]; then
-		fixup_${group//\//_} || return
+	fixup_non_executable_script "$group"
+
+	local fixup_handler="fixup_${group//[\/-]/_}"
+	if declare -f "$fixup_handler" > /dev/null; then
+		echo "$FUNCNAME: $fixup_handler $PWD"
+		$fixup_handler || return
 	fi
 
 	# update Makefile to run the specified $test only
@@ -680,9 +690,17 @@ prepare_tests()
 
 	cd $linux_selftests_dir/tools/testing/selftests || die
 
-	prepare_for_selftest
+	prepare_for_selftest_mfs
+}
 
-	[ -n "$selftest_mfs" ] || die "empty selftest_mfs"
+make_run_tests()
+{
+	if [[ "$group" == "net" || "$group" == "drivers/net" || "$group" == "drivers/net/hw" ]]; then
+		# install is needed to trigger the build of INSTALL_DEP_TARGETS
+		log_cmd make -j${nr_cpu} TARGETS=$group install 2>&1 || return
+	fi
+
+	log_cmd make -j${nr_cpu} TARGETS=$group run_tests 2>&1
 }
 
 run_tests()
@@ -697,20 +715,24 @@ run_tests()
 
 		check_test_group_kconfig $group
 
-		fixup_test_group $group || die "fixup_$group failed"
-
-		if grep -E -q -m 1 "^TARGETS \+?=  ?$group" Makefile; then
-			log_cmd make -j${nr_cpu} -C $group 2>&1
-		else
-			log_cmd make -j${nr_cpu} TARGETS=$group 2>&1
-		fi
+		fixup_test_group $group
+		local exit_status=$?
+		[[ $exit_status = 2 ]] && return $exit_status
+		[[ $exit_status = 0 ]] || die "fixup_$group failed as $exit_status"
 
 		# vmalloc performance and stress, can not use 'make run_tests' to run
 		if [[ $test =~ ^vmalloc\-(performance|stress)$ ]]; then
+			log_cmd make -j${nr_cpu} TARGETS=$group 2>&1 || continue
+
 			log_cmd mm/test_vmalloc.sh ${test##vmalloc-} 2>&1
 			log_cmd dmesg | grep -E '(Summary|All test took)' 2>&1
 		elif [[ $group = resctrl ]]; then
+			log_cmd make -j${nr_cpu} TARGETS=$group 2>&1 || continue
+
 			log_cmd resctrl/resctrl_tests 2>&1
+		elif [[ $group = sched_ext ]]; then
+			log_cmd make -j${nr_cpu} -C $group 2>&1 || continue
+			log_cmd make run_tests -j${nr_cpu} -C $group 2>&1
 		elif [[ $group = bpf ]]; then
 			# Order correspond to 'make run_tests' order
 			# TEST_GEN_PROGS = test_verifier test_tag test_maps test_lru_map test_lpm_map test_progs \
@@ -729,7 +751,7 @@ run_tests()
 				sed -i 's/test_progs-no_alu32/test_lpm_map/' bpf/Makefile
 			fi
 
-			log_cmd make quicktest=1 run_tests -C $group 2>&1
+			quicktest=1 make_run_tests
 
 			if [[ -f bpf/test_progs && -f bpf/test_progs-no_alu32 ]]; then
 				cd bpf
@@ -744,9 +766,9 @@ run_tests()
 				echo "build bpf/test_progs or bpf/test_progs-no_alu32 failed" >&2
 			fi
 		elif [[ $category = "functional" ]]; then
-			log_cmd make quicktest=1 run_tests -C $group 2>&1
+			quicktest=1 make_run_tests
 		else
-			log_cmd make run_tests -C $group 2>&1
+			make_run_tests
 		fi
 
 		cleanup_test_group $group

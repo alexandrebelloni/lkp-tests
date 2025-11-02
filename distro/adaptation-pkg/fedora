@@ -12,7 +12,7 @@ cassandra::
 chromeswap::
 cyclictest::
 daxctl::
-dbench: tbench
+dbench:
 device-dax: ndctl
 eatmem: vm-scalability
 ebizzy::
@@ -32,10 +32,10 @@ kernbench::
 kernel-selftests::
 ku-latency::
 kvm-kernel-boot-test::
+kvm-unit-tests-qemu::
 kvm-unit-tests::
 leaking-addresses::
 lib-micro::
-libfdt-dev::
 libhugetlbfs-test::
 liblz-dev: lzlib
 liboop-dev: liboop
@@ -53,7 +53,6 @@ mutilate::
 ndctl::
 nepim::
 netperf::
-netpipe-lam: netpipe
 netpipe::
 nuttcp::
 nvdimm: ndctl
@@ -63,7 +62,6 @@ oltp::
 openssl-speed::
 otc-ddt::
 packetdrill::
-pbzip2::
 pepc::
 perf-bench-futex: perf
 perf-c2c: perf
@@ -78,17 +76,15 @@ perf-sanity-tests: perf
 perf-stat: perf
 perf::
 pft::
-phoronix-test-suite::
 phpbench::
 piglit::
-pixz::
-plzip::
 pm-qa::
 pmbench::
 pmu-tools::
-postmark::
+pts::
 pybench::
 qat::
+qemu-next::
 qperf::
 reaim::
 redis-server::

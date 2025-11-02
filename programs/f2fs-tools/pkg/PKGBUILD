@@ -3,9 +3,8 @@
 # Contributor: figue <ffigue at gmail.com>
 # Contributor: vinibali <vinibali1 at gmail.com>
 
-pkgname=f2fs-tools-git
-_gitname=f2fs-tools
-pkgver=1.15.0
+pkgname=f2fs-tools
+pkgver=git
 pkgrel=1
 pkgdesc="Tools for Flash-Friendly File System (F2FS) (git version)"
 arch=('i386' 'x86_64' 'aarch64')
@@ -14,19 +13,22 @@ license=('GPL')
 depends=('')
 provides=('f2fs-tools')
 conflicts=('f2fs-tools')
-source=("https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git#tag=v$pkgver")
+source=("https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git")
 md5sums=('SKIP')
 
-build() {
-  cd $_gitname
-  ./autogen.sh
-  ./configure --prefix=/usr --sbindir=/usr/bin
-  make
+. $LKP_SRC/lib/tests/pkgbuild.sh
+
+prepare()
+{
+	prepare_benchmark_path
 }
 
-package() {
-  cd $_gitname
-  make DESTDIR="$pkgdir" sbindir=/usr/bin install
+build()
+{
+	make_src_pkg --prefix=/usr --sbindir=/usr/bin
 }
 
-# vim:set ts=2 sw=2 et:
+package()
+{
+	make_install_src_pkg DESTDIR="$pkgdir" sbindir=/usr/bin
+}

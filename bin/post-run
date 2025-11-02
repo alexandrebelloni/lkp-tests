@@ -217,17 +217,13 @@ kmemleak_is_enabled && {
 dmesg --facility user --human --decode --color=always > $TMP/umesg 2>/dev/null
 truncate --no-create --size='<10M' $TMP/output $TMP/stdout $TMP/stderr $TMP/umesg 2>/dev/null
 
-upload_files	$TMP/boot-time	\
-		$TMP/stdout	\
-		$TMP/stderr	\
-		$TMP/output	\
-		$TMP/umesg
+files=""
+for file in $TMP/boot-time $TMP/stdout $TMP/stderr $TMP/output $TMP/umesg $TMP/env.yaml $TMP/program_list $TMP/OOM $TMP/soft_timeout
+do
+	[ -f $file ] && files="$files $file"
+done
 
-[ -s $TMP/env.yaml ] &&
-upload_files	$TMP/env.yaml
-
-[ -s $TMP/program_list ] &&
-upload_files	$TMP/program_list
+[ -n "$files" ] && upload_files $files
 
 upload_qemu_results()
 {

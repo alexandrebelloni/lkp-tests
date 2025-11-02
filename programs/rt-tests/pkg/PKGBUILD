@@ -1,20 +1,26 @@
 pkgname=rt-tests
-pkgver=2.8
+pkgver=git
 pkgrel=0
 pkgdesc="Suite of real-time tests - cyclictest, hwlatdetect, pip_stress, pi_stress, pmqtest, ptsematest, rt-migrate-test, sendme, signaltest, sigwaittest, svsematest"
 arch=('i386' 'x86_64' 'aarch64')
-url="https://git.kernel.org/cgit/utils/rt-tests/rt-tests.git/"
+url="https://git.kernel.org/pub/scm/utils/rt-tests/rt-tests"
 license=('GPL')
-source=("https://www.kernel.org/pub/linux/utils/rt-tests/rt-tests-$pkgver.tar.gz")
-md5sums=('1034236660c2be3f8b6b1a9cdfd3bc7f')
+source=("https://git.kernel.org/pub/scm/utils/rt-tests/rt-tests.git")
+md5sums=('SKIP')
 
-build() {
-        cd "$srcdir/$pkgname-$pkgver"
-        make
+. $LKP_SRC/lib/tests/pkgbuild.sh
+
+prepare()
+{
+	prepare_benchmark_path
 }
 
-package() {
-        cd "$srcdir/$pkgname-$pkgver"
-        make DESTDIR="$pkgdir/" install
+build()
+{
+	make_src_pkg
 }
 
+package()
+{
+	make_install_src_pkg DESTDIR="$pkgdir"
+}

@@ -5,6 +5,7 @@ arch_allowlist: x86_64|arm64|loongarch
 branch_allowlist: linux-5.4/lts/5.4.119-20.0009.spr|next
 branch_denylist: .*
 compiler: gcc
+belongs_to: downstream
 mail_to:
 - kaixuxia@tencent.com
 - frankjpliu@tencent.com
@@ -16,9 +17,7 @@ mail_to:
 - flyingpeng@tencent.com
 - jingqunli@tencent.com
 - jason.zeng@intel.com
-- lin.x.wang@intel.com
-- yingbao.jia@intel.com
-- pei.p.jia@intel.com
+- jun.j.tian@intel.com
 no_merge_branch: .*
 report_picked_commit: .*
 private_report_branch: .*
@@ -29,5 +28,5 @@ tests:
       kconfig: x86_64-oc_stream_base_config
       base_commit: v6.6.6
       mail_to:
-        - lin.x.wang@intel.com
+        - jun.j.tian@intel.com
         - oliver.sang@intel.com

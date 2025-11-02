@@ -160,6 +160,7 @@ add_lkp_user()
 run_ntpdate()
 {
 	[ -z "$NO_NETWORK" ] || return
+
 	[ "$LKP_SERVER" = internal-lkp-server ] || return
 
 	[ -x '/usr/sbin/ntpdate' ] || return
@@ -352,23 +353,8 @@ try_get_and_set_distro()
 	DISTRO=${DISTRO##*/}
 }
 
-try_install_runtime_depends()
-{
-	[ "$LKP_LOCAL_RUN" = "1" ] && return
-
-	# 0Day only
-	[ "$require_install_depends" != "1" ] && return
-	try_get_and_set_distro || return
-	[ -f $LKP_SRC/distro/$DISTRO ] || return
-
-	. $LKP_SRC/distro/$DISTRO
-	install_runtime_depends $job 2>&1 | grep -v "Out of memory"
-}
-
 fixup_packages()
 {
-	try_install_runtime_depends
-
 	install_deb
 
 	install_rpms
@@ -414,8 +400,8 @@ cleanup_pkg_cache()
 	do
 		# df /dev/sda1
 		# Filesystem     1K-blocks      Used Available Use% Mounted on
-		# /dev/sda1      960380648 316688212 594837976  35% /
-		disk_usage=$(df "$rootfs_partition" | grep "$rootfs_partition" | awk '{print $(NF-1)}' | awk -F'%' '{print $1}')
+		# /dev/sda1      960380648 316688212 594837976  35% /opt/rootfs
+		disk_usage=$(df "$rootfs_partition" | grep "/opt/rootfs" | awk '{print $(NF-1)}' | awk -F'%' '{print $1}')
 		[ "$disk_usage" -lt 80 ] && break
 
 		find "$pkg_cache" \( -type f -mtime +${delday} -delete \) -or \( -type d -ctime +${delday} -empty -delete \)
@@ -438,6 +424,24 @@ wait_load_disk()
 	return 1
 }
 
+mount_rootfs_partition()
+{
+	mkdir -p $ROOTFS_DIR
+
+	modprobe btrfs || {
+		echo_to_tty "fail to modprobe btrfs"
+	}
+
+	mount $rootfs_partition $ROOTFS_DIR && return
+
+	mkfs.btrfs -f $rootfs_partition || return
+
+	mount $rootfs_partition $ROOTFS_DIR || {
+		set_job_state 'mount_rootfs_fail'
+		return 1
+	}
+}
+
 mount_rootfs()
 {
 	if [ -n "$rootfs_partition" ]; then
@@ -448,19 +452,21 @@ mount_rootfs()
 			set_job_state 'load_disk_fail'
 			return 1
 		}
+
 		ROOTFS_DIR=/opt/rootfs
-		mkdir -p $ROOTFS_DIR
-		mount $rootfs_partition $ROOTFS_DIR || {
-			mkfs.btrfs -f $rootfs_partition
-			mount $rootfs_partition $ROOTFS_DIR
+
+		mount_rootfs_partition && {
+			CACHE_DIR=$ROOTFS_DIR/tmp
+			mkdir -p $CACHE_DIR
+
+			cleanup_pkg_cache $CACHE_DIR
 		}
-		mkdir -p $ROOTFS_DIR/tmp
-		CACHE_DIR=$ROOTFS_DIR/tmp
-		cleanup_pkg_cache $CACHE_DIR
-	else
-		CACHE_DIR=/tmp/cache
-		mkdir -p $CACHE_DIR
 	fi
+
+	[ -n "$CACHE_DIR" ] || CACHE_DIR=/tmp/cache
+	mkdir -p $CACHE_DIR
+
+	echo "INFO: lkp CACHE_DIR is $CACHE_DIR"
 
 	export CACHE_DIR
 }

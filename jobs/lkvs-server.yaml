@@ -7,16 +7,9 @@ lkvs:
     - topology-server
 
 ---
-lkvs:
-  test: cstate-server # require GNR and above
+need_cpuid: 173
 
-perf-stat:
-
-timeout: 1h
-
----
 lkvs:
   test:
+    - cstate-server # require GNR and above
     - rapl-server # require GNR and above
-
-timeout: 1h

@@ -26,7 +26,6 @@ kernel-selftests:
 
     - damon
     - devices
-    - dma
     - dmabuf-heaps
     - drivers
     - dt
@@ -45,11 +44,12 @@ kernel-selftests:
     - ipc
     - ir
     - kcmp
-    - kexec
+    # - kexec # runtime > 7h on lkp-skl-d08
     - kmod
     - lib
     - livepatch
     # - lkdtm
+    - locking
     - lsm
 
     # - media_tests # require special peripheral and it can not be run with "make run_tests"
@@ -63,7 +63,6 @@ kernel-selftests:
     - mqueue
     - nci
     # - nolibc # not enabled yet
-    - nsfs
     # - ntb
     - openat2
     - perf_events
@@ -77,15 +76,15 @@ kernel-selftests:
     - ptrace
 
     - ring-buffer
-    - riscv
+    # - riscv
     - rlimits
     - rseq
     - rtc
 
     - safesetid
     - sched
-    - sched_ext
     - seccomp
+    - sgx
     - signal
     - size
     # - sparc64
@@ -114,16 +113,9 @@ kernel-selftests:
     # 3. this test will not complete until issue Ctrl+C to abort it
     # - watchdog
 
-    - wireguard
+    # - wireguard
+    - x86
     - zram
-
----
-# a large number cpus host cannot finish in 30 min
-need_cpu: -32
-
-kernel-selftests:
-  group:
-    - locking
 
 ---
 sysctl:
@@ -172,3 +164,12 @@ kernel-selftests:
     - landlock
 
 kernel_cmdline: lsm=landlock
+
+---
+need_memory: 12G # lkp-icl-2sp5
+
+kernel-selftests:
+  group:
+    - kvm
+
+kernel_cmdline: kvm-intel.unrestricted_guest=0

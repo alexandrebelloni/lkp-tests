@@ -4,14 +4,15 @@
 . $LKP_SRC/lib/env.sh
 . $LKP_SRC/lib/debug.sh
 . $LKP_SRC/lib/reproduce-log.sh
+. $LKP_SRC/lib/run.sh
 
-cd $BENCHMARK_ROOT/libhugetlbfs-test || die "can not cd libhugetlbfs-test"
+cd_benchmark
 
 build_libhugetlbfs()
 {
 	log_cmd ./autogen.sh
 	log_cmd ./configure
-	log_cmd make BUILDTYPE=NATIVEONLY
+	log_cmd make BUILDTYPE=NATIVEONLY 2>&1
 }
 
 build_libhugetlbfs || die "make failed"

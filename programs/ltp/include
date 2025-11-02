@@ -13,6 +13,7 @@ need_kconfig:
 - ZRAM: m
 % elsif ___.test == "net.tcp_cmds"
 - DUMMY: m
+- NET_SCH_TEQL: m
 - VETH: m
 - TUN: m
 % elsif ___.test == "net.features"
@@ -37,6 +38,7 @@ need_kconfig:
 - WATCH_QUEUE: y
 % elsif ___.test == "cve-07"
 - CRYPTO_SM3
+- CRYPTO_LIB_SM3 # f4065b2f63cf ("crypto: lib/sm3 - Move sm3 library into lib/crypto")
 - CRYPTO_SM3_GENERIC
 
 - SND_SEQUENCER
@@ -61,3 +63,5 @@ need_kconfig:
 - EXPERT: y
 - CHECKPOINT_RESTORE: y
 % end
+
+- MEMCG: y

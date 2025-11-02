@@ -1,0 +1,398 @@
+suite: pts
+testcase: pts
+category: benchmark
+
+debug: 1
+
+pts:
+  - test:
+    - ai-benchmark-1.0.2 # E: AttributeError: module 'numpy' has no attribute 'warnings'. Did you mean: 'hanning'?
+    # - build-clash-1.0.2 # install failed
+    # - caffe-1.5.0 # install failed
+    # - comd-cl-1.0.0 # install failed
+    # - compress-zstd-1.6.0 # install failed
+    - iperf-1.2.0 # The test quit with a non-zero exit status.
+    - java-gradle-perf-1.1.0 # Exception in thread "main" java.net.ConnectException: Connection refused
+    # - java-jmh-1.0.1 # install failed
+    # - fast-cli-1.0.0 # E: ./fast-cli: 2: node_modules/fast-cli/cli.js: not found
+    # - hpcc-1.2.8 # install failed
+    # - mencoder-1.5.0 # install failed
+    # - kripke-1.2.0 # MPI_ABORT was invoked on rank 41 in communicator MPI_COMM_WORLD with errorcode 1.
+    - luxcorerender-1.4.0 # E: RUNTIME ERROR: No hardware device selected or available
+    - nero2d-1.1.0 # E: mpirun noticed that process rank 46 with PID 0 on node lkp-csl-2sp7 exited on signal 11 (Segmentation fault)
+    # - netperf-1.0.4 # install failed
+    - network-loopback-1.0.3 # E: ./network-loopback: 5: nc: not found
+    - node-express-loadtest-1.0.1 # The test run did not produce a result.
+    # - node-octane-1.0.1 # E: ReferenceError: GLOBAL is not defined
+    # - oidn-2.3.0 # install failed
+    # - onnx-1.6.0 # E: onnxruntime/onnxruntime/test/onnx/onnx_model_info.cc:45 void OnnxModelInfo::InitOnnxModelInfo(const PATH_CHAR_TYPE*) open file "yolov4/yolov4.onnx" failed: No such file or directory
+    # - opencv-bench-1.0.0 # install failed
+    # - open-porous-media-1.3.1 # install failed
+    - plaidml-1.0.4 # ImportError: cannot import name 'Iterable' from 'collections' # need to connect to internet
+    - pts-self-test-1.0.4 # need to connect to internet and only for selftest
+    - pymongo-inserts-1.0.0 # E: TypeError: 'Collection' object is not callable.
+    - serial-loopback-1.0.2 # need to really plug to serial ports
+    - speedtest-cli-1.0.0 # E: ERROR: <urlopen error [Errno 111] Connection refused>
+    # - stream-dynamic-1.0.0 # install failed # for AMD CPU only
+    - stresscpu2-1.0.1 # not performance test
+    # - systemd-boot-kernel-1.0.1 # ./systemd-boot-kernel: 9: Illegal number
+    # - systemd-boot-userspace-1.0.1 # too old to run, use systemd-boot-total instead
+    # - x265-1.5.0 # install failed
+    # - y-cruncher-1.4.0 # install failed
+    - deepsparse-1.7.0 # The test quit with a non-zero exit status
+    - scikit-learn-2.0.0 # E: ImportError: /lib/x86_64-linux-gnu/liblapack.so.3: undefined symbol: gotoblas
+
+  - test: interbench-1.0.1 # all the option combinations result in "no space left on device"
+    option_a:
+      - Gaming
+      # - Compile
+      # - Audio # run more than 40m on lkp-skl-nuc2
+      # - Video # Video-Compile combination writes more than 400G file to disk
+      # - X # run more than 3h on lkp-csl-2sp8
+      # - Burn
+      # - Memload
+      # - Write
+      # - Read
+    option_b:
+      - Gaming
+      # - Compile # Video-Compile combination writes more than 400G file to disk
+      # - Audio # no passed job in our env
+      # - Video
+      # - X
+      # - Burn
+      # - Memload
+      # - Write
+      # - Read
+
+  # - test: ospray-3.2.0 # install failed
+  #   option_a:
+  #     - gravity_spheres_volume/dim_512/ao/real_time
+  #     - gravity_spheres_volume/dim_512/scivis/real_time
+  #     - gravity_spheres_volume/dim_512/pathtracer/real_time
+  #     - particle_volume/ao/real_time
+  #     - particle_volume/scivis/real_time
+  #     - particle_volume/pathtracer/real_time
+
+  # - test: renaissance-1.4.0 # install failed
+  #   option_a:
+  #     - 1 # Akka Unbalanced Cobwebbed Tree
+  #     - 2 # Savina Reactors.IO
+  #     - 3 # Apache Spark ALS
+  #     - 4 # Random Forest
+  #     - 5 # Apache Spark Bayes
+  #     - 6 # Apache Spark PageRank
+  #     - 7 # In-Memory Database Shootout # Benchmark 'db-shootout' excluded: requires JVM version >=1.8 and <=11 (found 17).
+  #     - 8 # Scala Dotty
+  #     - 9 # Finagle HTTP Requests
+  #     - 10 # Genetic Algorithm Using Jenetics + Futures
+  #     - 11 # ALS Movie Lens
+
+  # - test: startup-time-1.4.1 # The test run did not produce a result.
+  #   option_a: # Background I/O Mix
+  #     # - Only Sequential Reads # need more than 1h. GNOME_Terminal-_opt_rootfs. E: df: write error: Broken pipe
+  #     - Sequential Reads + Writes
+  #   option_b: # Application To Start
+  #     - GNOME Terminal
+  #     # - xterm
+  #     # - LibreOffice Writer
+  #   option_c: # Disk Target
+  #     - /opt/rootfs
+
+  # - test: hdparm-read-1.0.0
+  #   option_a:
+  #     - /dev/sda
+  #     - /dev/sdb
+
+  # - test: smart-1.0.0 # Final: PASS (Overall-Health Self-Assessment) # depending on the health of hard disk, may cost long time
+  #   option_a:
+  #     - /dev/sda
+  #     - /dev/sdb
+
+  # - test: stressapptest-1.0.1 # Final: PASS (Pass / Fail)
+  #   option_a:
+  #     - 1 # 1
+  #     - 2 # 2
+  #     - 3 # 4
+  #     - 4 # 8
+  #     - 5 # 16
+  #     - 6 # 32
+  #     - 7 # 64
+  #     - 8 # 96
+  #   option_b:
+  #     -  32MB
+  #     -  64MB
+  #     -  128MB
+  #     -  256MB
+  #     -  512MB
+  #     -  1GB
+  #     -  2GB
+  #     -  4GB
+  #     -  8GB
+  #     - 16GB
+  #     - 32GB
+  #     - 64GB
+  #     - 128GB
+  #     - 256GB
+  #   option_c:
+  #     - 30 Seconds
+  #     - 1 Minute
+  #     - 3 Minute
+  #     - 10 Minutes
+  #     - 30 Minutes
+  #     - 1 Hour
+
+  - test: spark-1.0.1 # E: _pickle.PicklingError: Could not serialize object: IndexError: tuple index out of range
+    option_a:
+      - 1000000
+      # - 10000000
+      # - 20000000
+      # - 40000000
+    option_b:
+      - 100
+      # - 500
+      # - 1000
+      # - 2000
+
+  - test: whisper-cpp-1.0.0 # whisper_model_load: invalid model data (bad magic)
+    option_a: # Model
+      - ggml-base.en
+      # - ggml-small.en
+      # - ggml-medium.en
+
+  # - test: yugabytedb-1.0.0 # Exception in thread "main" com.datastax.driver.core.exceptions.NoHostAvailableException
+  #   option_a: # Workload
+  #     - CassandraKeyValue
+  #     - CassandraBatchKeyValue, Batch 10
+  #     - CassandraBatchKeyValue, Batch 25
+  #   option_b: # Num Threads Write
+  #     - 0
+  #     - 1
+  #     - 16
+  #     - 32
+  #     - 64
+  #     - 128
+  #     - 256
+  #   option_c: # Num Threads Read
+  #     - 0
+  #     - 1
+  #     - 16
+  #     - 32
+  #     - 128
+  #     - 256
+
+  # - test: system-libxml2-1.0.3 # install failed
+  #   option_a:
+  #     - 5 KB
+  #     - 50 KB
+  #     - 100 KB
+  #     - 150 KB
+  #     - 200 KB
+  #     - 250 KB
+  #     - 300 KB
+  #     - 350 KB
+  #     - 400 KB
+  #     - 450 KB
+  #     - 500 KB
+  #     - 550 KB
+  #     - 600 KB
+  #     - 650 KB
+  #     - 700 KB
+  #     - 750 KB
+  #     - 800 KB
+  #     - 850 KB
+  #     - 900 KB
+  #     - 950 KB
+  #     - 1 MB
+  #     - 2 MB
+  #     - 3 MB
+  #     - 112 MB
+
+  # - test: chia-vdf-1.1.0 # install failed
+  #   option_a:
+  #     - Square Plain C++
+  #     - Square Assembly Optimized
+
+  - test: pyperformance-1.1.0 # E: urllib.error.URLError: <urlopen error [Errno 101] Network is unreachable>
+    option_a:
+      - async_tree_io
+      # - asyncio_tcp_ssl
+      # - asyncio_websockets
+      # - chaos
+      # - crypto_pyaes
+      # - django_template
+      # - float
+      # - gc_collect
+      # - go
+      # - json_loads
+      # - nbody
+      # - pathlib
+      # - pickle_pure_python
+      # - python_startup
+      # - raytrace
+      # - regex_compile
+      # - xml_etree
+
+  - test: ethr-1.2.1
+    option_a:
+      # - TCP # E: Failed to lookup IP address for the server: -p. Error: lookup -p: no such host
+      # - UDP
+      - HTTP # E: Error: Invalid value "http" specified for parameter "-p"
+    option_b:
+      - Bandwidth
+      # - Connections/s
+      # - Latency
+    option_c:
+      - 1
+      # - 2
+      # - 4
+      # - 8
+      # - 16
+      # - 32
+      # - 64
+
+  - test: faiss-1.0.1 # E: ModuleNotFoundError: No module named 'faiss'
+    option_a:
+      - demo_sift1M
+      - bench_polysemous_sift1m
+
+  - test: apache-iotdb-1.2.0 # ERROR cn.edu.tsinghua.iot.benchmark.iotdb110.IoTDBSessionBase:83 - insert tablet failed
+    option_a:
+      - 100
+      # - 200
+      # - 500
+      # - 800
+    option_b: # Batch Size Per Write
+      - 1
+      - 100 [Recommended]
+    option_c:
+      - 200
+      # - 500
+      # - 800
+    option_d:
+      - 100
+      # 2: 400
+
+  - test: deeprec-1.0.2 # Unable to find image 'alideeprec/deeprec-release-modelzoo:latest' locally
+    option_a:
+      - DIN
+      # - DLRM
+      # - MMOE
+      # - BST
+      # - PLE
+      # - DCNv2
+    option_b:
+      - BF16
+      - FP32
+
+  # - test: apache-siege-1.1.0 # install failed
+  #   option_a: # cocurrent users
+  #     - 1
+  #     - 10
+  #     - 50
+  #     - 100
+  #     - 200
+  #     - 250
+  #     - 500
+
+  - test: mlpack-1.0.2 # E: TypeError: load_all() missing 1 required positional argument: 'Loader'
+    option_a:
+      - scikit_svm
+      # - scikit_linearridgeregression
+      # - scikit_qda
+      # - scikit_ica
+
+  - test: cassandra-1.3.0
+    option_a:
+      - Writes
+      - Mixed 1:1
+      # - Mixed 1:3
+
+  - test: fio-2.1.0
+    option_a:
+      - Random Read
+      # - Random Write
+      # - Sequential Read
+      # - Sequential Write
+    option_b:
+      - IO_uring
+      # - POSIX AIO
+      # - Sync
+      # - Linux AIO
+    option_c:
+      - 'Yes'
+      # - 'No'
+    option_d:
+      - 'No'
+      # - 'Yes'
+    option_e:
+      - 4KB
+      # - 8KB
+      # - 16KB
+      # - 32KB
+      # - 64KB
+      # - 128KB
+      # - 256KB
+      # - 512KB
+      # - 1MB
+      # - 2MB
+      # - 4MB
+      # - 8MB
+    option_f:
+      - Default Test Directory
+      # - /opt/rootfs
+
+  - test: go-benchmark-1.1.4
+    option_a:
+      - build # E: ./go-benchmark: 2: ./build: not found
+      # - http
+      # - json
+      # - garbage # E: ./go-benchmark: 2: ./garbage: not found
+
+  # - test: minion-1.5.2 # install failed
+  #   option_a:
+  #     - Graceful
+  #     - Quasigroup
+  #     - Solitaire
+
+  - test: jpegxl-decode-1.6.0 # E: ./jpegxl-decode: 2: /var/lib/phoronix-test-suite/installed-tests/pts/jpegxl-1.6.0//libjxl-0.10.1/build/tools/djxl: not found
+    option_a:
+      - 1
+
+  - test: mysqlslap-1.4.0 # The test quit with a non-zero exit status
+    option_a: # clients
+      - 1
+      # - 64
+      # - 128
+      # - 256
+      # - 512
+      # - 1024
+      # - 2048
+      # - 4096
+      # - 8192
+
+  - test: daphne-1.1.0 # The test run did not produce a result.
+    option_a:
+      - OpenMP
+      - OpenCL
+    option_b:
+      - Euclidean Cluster
+      - NDT Mapping
+      # - Points2Image
+
+  - test: faiss-1.0.1 # The test quit with a non-zero exit status.
+    option_a:
+      - demo_sift1M
+      - bench_polysemous_sift1m
+
+---
+need_x: true
+
+pts:
+  - test:
+    - xplane9-1.3.1 # A flight simulator that needs to be downloaded from Steam platform
+    - smokin-guns-1.2.2 # need 32bit libs (libjpeg62:i386 etc), runtime > 1h
+    - vdrift-1.2.0 # build with old g++ (g++-3.4)
+    - tf2-1.2.3 # download files from stream
+    - tremulous-1.1.0 # need 32bit libs (libjpeg62:i386 etc)
+    - etqw-demo-iqc-1.0.0 # need 32bit libs
+    # - jgfxbat-1.1.0 # install failed # 3rd party url is N/A

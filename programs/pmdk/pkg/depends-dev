@@ -1,3 +1,4 @@
 autoconf
+libsystemd-dev
 ndctl
-pkg-config
+pandoc

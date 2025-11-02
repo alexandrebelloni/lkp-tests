@@ -13,6 +13,7 @@ stress-ng:
     - time-warp
     - timer
     - timerfd
+    - timermix
     - tlb-shootdown
     - tmpfs
     - tree
@@ -22,6 +23,7 @@ stress-ng:
     - tun
     - udp
     - udp-flood
+    - umask
     - umount
     - unlink
     - unshare
@@ -35,7 +37,6 @@ stress-ng:
     - vecmath
     - vecshuf
     - vecwide
-    - vfork
     - vforkmany
     - vm
     - vm-addr

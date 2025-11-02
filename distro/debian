@@ -123,7 +123,8 @@ pack()
 		find . -xdev |
 		grep -v -f $LKP_SRC/rootfs/rootfs-strip-list
 
-		[[ -f $LKP_SRC/programs/$BM_NAME/pkg/allowlist ]] && cat $LKP_SRC/programs/$BM_NAME/pkg/allowlist
+		local pkg_dir=$(get_pkg_dir $BM_NAME)
+		[[ -d $pkg_dir && -f $pkg_dir/allowlist ]] && cat $pkg_dir/allowlist
 	} |
 	cpio --quiet -o -H newc --owner=root.root |
 	gzip -n -9 >	$pack_to/${BM_NAME}_$date.cgz	|| return
@@ -237,11 +238,12 @@ fixup_distro_mirror()
 	export DEBIAN_FRONTEND=noninteractive
 
 	# add extra apt source into sources.list
-	# use (cat ...; echo) to append new line at last
-	(cat $LKP_SRC/distro/apt-sources-list; echo) >> /etc/apt/sources.list
+	# use (echo) to append new line at last
+	[ -f "$LKP_SRC/distro/apt-sources-list" ] &&
+	($LKP_SRC/distro/apt-sources-list; echo) >> /etc/apt/sources.list
 
 	# remove testing and unstable source
-	sed -i -e '/testing/d' -e '/unstable/d' /etc/apt/sources.list
+	[ -f /etc/apt/sources.list ] && sed -i -e '/testing/d' -e '/unstable/d' /etc/apt/sources.list
 }
 
 fixup_preinstall()

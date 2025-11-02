@@ -6,6 +6,10 @@ bison
 build-essential
 clang
 conntrack
+coreutils
+dc
+dropwatch
+e2fsprogs
 ebtables
 ethtool
 file
@@ -19,23 +23,14 @@ iputils-ping
 ipv6toolkit
 ipvsadm
 jq
-lib32gcc-dev (x86_64)
-lib64asan3 (i386)
-lib64atomic1 (i386)
-lib64gcc-dev (i386)
-lib64gcc1 (i386)
-lib64gomp1 (i386)
-lib64itm1 (i386)
+lib32gcc-dev
 libasound2-dev
 libbpf-dev
 libc-bin
-libc6
-libc6-amd64 (i386)
 libc6-dev
-libc6-dev-amd64 (i386)
-libc6-dev-i386 (x86_64)
+libc6-dev-i386
 libc6-dev-x32
-libc6-i386 (x86_64)
+libc6-i386
 libc6-x32
 libcap-dev
 libcap-ng-dev
@@ -49,8 +44,11 @@ libevdev
 libfuse-dev
 libhugetlbfs-dev
 libkeyutils-dev
+libmbedtls-dev
 libmnl-dev
 libmount-dev
+libnl-3-dev
+libnl-genl-3-dev
 libnuma-dev
 libpci3
 libpopt-dev
@@ -74,6 +72,7 @@ llvm-dev
 ndisc6
 net-tools
 netcat-openbsd
+netperf
 netsniff-ng
 nftables
 openvswitch-common
@@ -82,8 +81,10 @@ pesign
 pkg-config
 python
 python-docutils
+python-drgn
 python-hid
 python-jsonschema
+python-pyroute2
 python-pytest
 python-pyudev
 python-scapy
@@ -94,6 +95,8 @@ sudo
 tcpdump
 traceroute
 tshark
+udev
+util-linux
 uuid-runtime
 xz-utils
 zlib1g-dev

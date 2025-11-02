@@ -8,7 +8,7 @@ check_add_user()
 	[ "x$1" != "x" ] || return
 	grep -q -w "$1" /etc/passwd && return
 
-	useradd -m "$1" >/dev/null 2>&1 || echo "$(basename $0): useradd $1 failed" 1>&2
+	useradd -m "$1"
 }
 
 create_virtual_disk()

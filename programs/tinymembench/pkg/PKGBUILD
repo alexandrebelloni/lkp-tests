@@ -6,12 +6,19 @@ license=('MIT')
 source=("$pkgname"::"https://github.com/ssvb/tinymembench.git")
 md5sums=('SKIP')
 
-build() {
-	cd "$srcdir/$pkgname"
-	make
+. $LKP_SRC/lib/tests/pkgbuild.sh
+
+prepare()
+{
+	prepare_benchmark_path
 }
 
-package() {
-	mkdir -p "$pkgdir/lkp/benchmarks/tinymembench"
-	cp -r "$srcdir/$pkgname/"* "$pkgdir/lkp/benchmarks/tinymembench"
+build()
+{
+	make_src_pkg
+}
+
+package()
+{
+	pack_src_pkg_contents
 }

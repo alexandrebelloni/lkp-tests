@@ -152,9 +152,16 @@ detect_system()
 	then
 		_system_version="$(awk -F'=' '$1=="VERSION_ID"{gsub(/"/,"");print $2}'  ${rootfs}/etc/os-release | head -n 1)"
 		_system_name="Amazon Linux"
+    elif
+        [ -f ${rootfs}/etc/os-release ] &&
+            GREP_OPTIONS="" \command \grep 'ID="rocky"' ${rootfs}/etc/os-release >/dev/null
+    then
+        _system_name="Rocky"
+        _system_version="$(awk -F'=' '$1=="VERSION_ID"{gsub(/"/,"");print $2}' ${rootfs}/etc/os-release | awk -F'.' '{print $1}' | head -n 1)"
 	elif
 		[ -f ${rootfs}/etc/os-release ] &&
-			GREP_OPTIONS="" \command \grep "ID=opensuse" ${rootfs}/etc/os-release >/dev/null
+			(GREP_OPTIONS="" \command \grep 'ID="opensuse-leap"' ${rootfs}/etc/os-release >/dev/null ||
+			GREP_OPTIONS="" \command \grep 'ID="opensuse"' ${rootfs}/etc/os-release >/dev/null)
 	then
 		_system_name="OpenSuSE"
 		_system_version="$(awk -F'=' '$1=="VERSION_ID"{gsub(/"/,"");print $2}' ${rootfs}/etc/os-release | head -n 1)" #'
@@ -221,11 +228,6 @@ detect_system()
 	then
 		_system_name="Eywa"
 		_system_version="$(grep 'VERSION_ID=' ${rootfs}/etc/os-release | cut -d '=' -f 2)"
-	elif
-		has_cmd hostnamectl
-	then
-		_system_name=$(hostnamectl status | grep 'Operating System' | awk '{print $3}')
-		[ "$_system_name" = "Clear" ] && _system_version=$(swupd info | head -1 | awk '{print $3}')
 	else
 		detect_libc_version $rootfs
 	fi

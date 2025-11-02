@@ -5,148 +5,34 @@ url='https://github.com/linux-test-project/ltp'
 arch=('i386' 'x86_64' 'aarch64')
 license=('GPL')
 options=('!strip')
-source=('https://git.centos.org/r/rpms/rusers.git' 'https://github.com/PeterHuewe/tpm-emulator.git' 'https://github.com/numactl/numactl.git' 'https://github.com/linux-test-project/ltp.git')
-md5sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+source=('https://github.com/linux-test-project/ltp.git')
+md5sums=('SKIP')
 
 . $LKP_SRC/lib/tests/ltp.sh
 . $LKP_SRC/lib/install.sh
+. $LKP_SRC/lib/tests/pkgbuild.sh
 
-build_rusers()
+prepare()
 {
-	echo build_rusers
-
-	cd $srcdir/rusers || return
-
-	benchmark_path=${pkgdir}/lkp/benchmarks/${pkgname}
-
-	local branch=$(git branch -a | grep /c | tail -1 | awk -F/ '{print $NF}')
-	git checkout "$branch" || return
-
-	local rusers_version=$(grep ^Version: SPECS/rusers.spec | awk '{print $2}')
-
-	local source=$(grep ^Source: SPECS/rusers.spec | awk '{print $2}')
-
-	# below url was from http://sourceforge.net/projects/rstatd/
-	# in SPECS/rusers.spec
-
-	wget --no-check-certificate -c "https://sourceforge.net/projects/rstatd/files/rstatd/4.0.1/rpc.rstatd-4.0.1.tar.gz/download" -O - | tar -xz || exit 1
-
-	for p in $(grep ^Patch SPECS/rusers.spec | awk '{print $2}')
-	do
-		echo "Patching $p ..."
-		patch -f -p0 < SOURCES/$p
-	done
-
-	# rpc*/ currently means rpc.rstatd-4.0.1/
-	cd rpc*/ || return
-	./configure --prefix="${benchmark_path}"/netkit-rusers
-
-	local distro=$(basename $rootfs)
-	if [[ "$distro" =~ "debian-12" ]]; then
-		sed -i '/^DEFAULT_INCLUDES =/ s/$/ -I\/usr\/include\/tirpc/' Makefile
-		sed -i '/^LIBS =/ s/$/ -ltirpc/' Makefile
-	fi
-	make
-}
-
-build_tpm_emulator()
-{
-	echo build_tpm_emulator
-
-	cd $srcdir/tpm-emulator || return
-
-	# the lastest tpm-emulator is currupted so use old one
-	git reset --hard 0f4579e
-	# remove Werror to use gcc-7
-	sed -i "s/-Werror//g" CMakeLists.txt || return
-	# don't build kernel module
-	sed -i "s/add_subdirectory(tpmd_dev)/#add_subdirectory(tpmd_dev)/g" CMakeLists.txt || return
-
-	mkdir build || return
-
-	cd build
-	cmake .. || return
-	make || return
-	make install || return
-	make package
-}
-
-build_numactl()
-{
-	echo build_numactl
-
-	cd $srcdir/numactl || return
-
-	benchmark_path=${pkgdir}/lkp/benchmarks/${pkgname}
-
-	autoreconf -f -i
-	./configure --prefix="${benchmark_path}"/testcases/bin/numactl
-	make
-}
-
-install_rusers()
-{
-	echo install_rusers
-
-	cd $srcdir/rusers || return
-
-	mkdir -p "${benchmark_path}"/netkit-rusers/{bin,man/man1}
-
-	local rusers_version=$(grep ^Version: SPECS/rusers.spec | awk '{print $2}')
-	cd rpc*/
-	make install 2> /dev/null
-}
-
-install_tpm_emulator()
-{
-	echo install_tpm_emulator
-
-	cd $srcdir/tpm-emulator || return
-
-	benchmark_path=${pkgdir}/lkp/benchmarks/${pkgname}
-
-	mkdir -p "${benchmark_path}"/tpm-emulater
-	cp build/*.zip "${benchmark_path}"/tpm-emulater
-}
-
-install_numactl()
-{
-	echo install_numactl
-
-	cd $srcdir/numactl || return
-
-	benchmark_path=${pkgdir}/lkp/benchmarks/${pkgname}
-
-	make install
-	ln -sf "${benchmark_path}"/testcases/bin/numactl/bin/numademo "${benchmark_path}"/testcases/bin/numademo
-	ln -sf "${benchmark_path}"/testcases/bin/numactl/bin/memhog "${benchmark_path}"/testcases/bin/memhog
+	prepare_benchmark_path
 }
 
 build_ltp()
 {
 	make autotools
-	./configure --prefix=$1
+	./configure --prefix=$benchmark_path
 	make
 }
 
 build()
 {
-	split_syscalls_tests || return
+	split_syscalls_tests
 
-	cd $srcdir/$pkgname || return
+	cd_src_pkg_dir
 
 	echo build_ltp
 	git log -1
-	build_ltp "${pkgdir}/lkp/benchmarks/${pkgname}" || return
-
-	# build_tpm_emulator || return
-	build_numactl || return
-
-	[ "$DISTRO" = "debian" -o "$DISTRO" = "ubuntu" ] && {
-		build_rusers || return
-	}
-
-	return 0
+	build_ltp
 }
 
 hide()
@@ -158,14 +44,14 @@ split_syscalls_tests()
 {
 	echo split_syscalls_tests
 
-	cd $srcdir/$pkgname/runtest || return
+	cd_src_pkg_dir $pkgname/runtest
 
-	grep "^setsockopt06" syscalls >> syscalls-setsockopt06 || return
+	grep "^setsockopt06" syscalls >> syscalls-setsockopt06
 	# need 2 numa node
-	grep -Ee "^(mbind|move_pages|migrate_pages|set_mempolicy)" syscalls >> syscalls-numa || return
+	grep -Ee "^(mbind|move_pages|migrate_pages|set_mempolicy)" syscalls >> syscalls-numa
 
 	# delete ioprio_set03 test temporarily since new header files from linux-next are required to compile it.
-	sed -i "/ioprio_set03/d" syscalls || return
+	sed -i "/ioprio_set03/d" syscalls
 
 	# standalone
 	standalone_file=$(get_pkg_dir $pkgname)/addon/tests/syscalls-standalone
@@ -178,7 +64,7 @@ split_syscalls_tests()
 		echo $line > ./"${line//[[:blank:]]/.}"
 	done < <(cat $standalone_file | grep -v '^#')
 
-	grep -v -f syscalls-setsockopt06 -f syscalls-numa syscalls -f $standalone_file > syscalls-rest || return
+	grep -v -f syscalls-setsockopt06 -f syscalls-numa syscalls -f $standalone_file > syscalls-rest
 	$LKP_SRC/tools/split-tests syscalls-rest 8 syscalls-
 	hide syscalls-rest
 	hide syscalls
@@ -188,8 +74,7 @@ split_tests()
 {
 	echo split_tests
 
-	benchmark_path="${pkgdir}/lkp/benchmarks/${pkgname}"
-	cd $benchmark_path/runtest || return
+	cd $benchmark_path/runtest
 
 	$LKP_SRC/tools/split-tests dio 4 dio-
 	hide dio
@@ -206,7 +91,7 @@ split_tests()
 	$LKP_SRC/tools/split-tests scsi_debug.part1 4 scsi_debug.part1-
 	hide scsi_debug.part1
 
-	$LKP_SRC/tools/split-tests ltp-aiodio.part2 2 ltp-aiodio.part2-
+	$LKP_SRC/tools/split-tests ltp-aiodio.part2 4 ltp-aiodio.part2-
 	hide ltp-aiodio.part2
 
 	# DOR tests are slow and may cost hundreds of seconds
@@ -226,52 +111,49 @@ split_tests()
 
 	# remaining tests of ltp-aiodio.part4 may costs up to 1500s
 	# split to two groups
-	$LKP_SRC/tools/split-tests ltp-aiodio.part4 2 ltp-aiodio.part4-
+	$LKP_SRC/tools/split-tests ltp-aiodio.part4 4 ltp-aiodio.part4-
 	hide ltp-aiodio.part4
 
 	$LKP_SRC/tools/split-tests cve 8 cve-
 	hide cve
 
 	# net_stress.appl
-	grep "ssh" net_stress.appl > net_stress.appl-ssh || return
-	grep "dns" net_stress.appl > net_stress.appl-dns || return
-	grep "http" net_stress.appl > net_stress.appl-http || return
-	grep "ftp" net_stress.appl > net_stress.appl-ftp || return
+	grep "ssh" net_stress.appl > net_stress.appl-ssh
+	grep "dns" net_stress.appl > net_stress.appl-dns
+	grep "http" net_stress.appl > net_stress.appl-http
+	grep "ftp" net_stress.appl > net_stress.appl-ftp
 	grep -v -e ^# -e ^$ -e ssh -e dns -e http -e ftp net_stress.appl && return 1
 	hide net_stress.appl
 
 	# syscalls-ipc
-	grep "msgstress" syscalls-ipc > syscalls-ipc-msgstress || return
-	grep -v "msgstress" syscalls-ipc > syscalls-ipc-00 || return
+	grep "msgstress" syscalls-ipc > syscalls-ipc-msgstress
+	grep -v "msgstress" syscalls-ipc > syscalls-ipc-00
 	hide syscalls-ipc
 
 	# mm
-	grep -e oom mm > mm-oom || return
-	grep -e min_free_kbytes mm > mm-min_free_kbytes || return
-	grep -e mtest06_3 mm > mm-mtest06_3 || return
-	grep -e ksm06 -e ksm04 -e ksm02 -e cpuset01 mm > mm-numa || return
-	grep -v -e oom -e min_free_kbytes -e mtest06_3 -e ksm06 -e ksm04 -e ksm02 -e cpuset01 mm > mm-00 || return
+	grep -e oom mm > mm-oom
+	grep -e min_free_kbytes mm > mm-min_free_kbytes
+	grep -e mtest06_3 mm > mm-mtest06_3
+	grep -e ksm06 -e ksm04 -e ksm02 -e cpuset01 mm > mm-numa
+	grep -v -e oom -e min_free_kbytes -e mtest06_3 -e ksm06 -e ksm04 -e ksm02 -e cpuset01 mm > mm-00
 	hide mm
 
 	# kernel_misc
 	# zram01 costs more than 28min
-	grep -e zram01 kernel_misc > kernel_misc-zram01 || return
+	grep -e zram01 kernel_misc > kernel_misc-zram01
 	sed -i "/zram01/d" kernel_misc
 }
 
 package()
 {
-	cd $srcdir/$pkgname
-	install_ltp "${pkgdir}/lkp/benchmarks/${pkgname}" || return
+	make_install_src_pkg
 
-	# install_tpm_emulator || return
-	install_numactl || return
+	DESTDIR=$benchmark_path/testcases/bin pack_src_pkg_contents \
+		testcases/commands/tpm-tools/tpmtoken/tpmtoken_import/tpmtoken_import_openssl.cnf \
+		testcases/commands/tpm-tools/tpmtoken/tpmtoken_protect/tpmtoken_protect_data.txt
 
-	[ "$DISTRO" = "debian" -o "$DISTRO" = "ubuntu" ] && {
-		install_rusers || return
-	}
+	# cp file for rebuild dummy_del_mod*.ko
+	DESTDIR=$benchmark_path/testcases/kernel/syscalls pack_src_pkg_contents testcases/kernel/syscalls/delete_module
 
-	split_tests || return
-
-	return 0
+	split_tests
 }

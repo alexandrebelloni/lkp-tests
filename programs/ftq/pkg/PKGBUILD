@@ -7,14 +7,19 @@ license=('GPL')
 source=("https://github.com/hying-caritas/ftq.git")
 md5sums=('SKIP')
 
-build() {
-	cd "$srcdir/ftq"
-	make
+. $LKP_SRC/lib/tests/pkgbuild.sh
+
+prepare()
+{
+	prepare_benchmark_path
 }
 
-package() {
-	mkdir -p "${pkgdir}/lkp/benchmarks/${pkgname}"
-	cd "$srcdir/ftq"
-	find . -type f -executable -name "ftq_*" \
-		-exec cp -af {} "${pkgdir}/lkp/benchmarks/${pkgname}" \;
+build()
+{
+	make_src_pkg
+}
+
+package()
+{
+	pack_src_pkg_execs ftq_
 }

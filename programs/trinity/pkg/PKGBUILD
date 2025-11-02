@@ -7,20 +7,24 @@ license=('GPL')
 source=("https://github.com/kernelslacker/trinity.git")
 md5sums=('SKIP')
 
-build() {
-	gcc_major=$($(which gcc) -dumpversion | cut -d. -f1)
-	cd "$srcdir/${pkgname}" || return
-	./configure || return
-	make
-	make install
+. $LKP_SRC/lib/tests/pkgbuild.sh
+
+prepare()
+{
+	prepare_benchmark_path
 }
 
-package() {
-	cd "$srcdir/${pkgname}" || return
-	benchmark_path="${pkgdir}/lkp/benchmarks/${pkgname}"
-	bin_path="${pkgdir}/bin"
-	mkdir -p $benchmark_path
-	mkdir -p $bin_path
-	cp /bin/trinity $bin_path
-	INSTALL_PREFIX=$benchmark_path make install
+build()
+{
+	gcc_major=$($(which gcc) -dumpversion | cut -d. -f1)
+
+	make_src_pkg
+}
+
+package()
+{
+	make_install_src_pkg
+
+	pack_contents /bin/trinity "${pkgdir}/bin"
+	INSTALL_PREFIX=$benchmark_path make_install_src_pkg
 }

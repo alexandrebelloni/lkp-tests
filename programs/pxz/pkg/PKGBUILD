@@ -7,12 +7,19 @@ license=('GPL')
 source=("https://github.com/jnovy/pxz.git")
 md5sums=('SKIP')
 
-build() {
-	cd "$srcdir/pxz"
-	make
+. $LKP_SRC/lib/tests/pkgbuild.sh
+
+prepare()
+{
+	prepare_benchmark_path
 }
 
-package() {
-	cd "$srcdir/pxz"
-	make DESTDIR=$pkgdir install
+build()
+{
+	make_src_pkg
+}
+
+package()
+{
+	make_install_src_pkg DESTDIR=$pkgdir
 }

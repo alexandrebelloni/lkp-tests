@@ -1,0 +1,634 @@
+suite: pts
+testcase: pts
+category: benchmark
+
+need_memory: 8G
+
+pts:
+  - test:
+    - aircrack-ng-1.3.0
+    - aobench-1.0.1
+    - blake2-1.2.2
+    - bork-1.0.1
+    - build-apache-1.6.1
+    - build-eigen-1.2.0
+    - build-erlang-1.2.0
+    - build-ffmpeg-7.0.0
+    - build-gdb-1.1.0
+    - build-godot-4.0.0
+    - build-imagemagick-1.7.2
+    - build-mesa-1.1.0
+    - build-mplayer-1.5.0
+    - build-php-1.7.0
+    - byte-1.2.2
+    - clomp-1.1.2
+    - compress-7zip-1.11.0
+    - compress-gzip-1.2.0
+    - compress-pbzip2-1.6.1
+    - compress-rar-1.2.0
+    - compress-xz-1.1.0
+    - coremark-1.0.1
+    - crafty-1.4.5
+    - ctx-clock-1.0.0
+    - cython-bench-1.1.0
+    - deepspeech-1.0.0
+    - dolfyn-1.0.3
+    - ebizzy-1.0.4
+    - encode-flac-1.9.0
+    - encode-mp3-1.7.4
+    - encode-wavpack-1.5.0
+    - espeak-1.7.0
+    - ffte-1.2.1
+    - fhourstones-1.1.2
+    - gcrypt-1.2.0
+    - git-1.1.0
+    - gmpbench-1.3.0
+    - gromacs-1.8.0
+    - himeno-1.3.0
+    - hint-1.0.3
+    - hmmer-1.3.0
+    - build-wasmer-1.2.0
+    - epoch-1.0.0
+    - node-web-tooling-1.0.1
+    - libraw-1.0.0
+    - luaradio-1.0.0
+    - lulesh-1.1.1
+    - m-queens-1.1.0
+    - mafft-1.6.2
+    - mpcbench-1.0.1
+    - mrbayes-1.5.0
+    - mt-dgemm-1.2.0
+    - n-queens-1.2.1
+    - namd-1.2.1
+    - natron-1.1.0
+    - neat-1.1.0
+    - openjpeg-1.0.0
+    - optcarrot-1.0.1
+    - system-decompress-gzip-1.1.1
+
+  - test: c-ray-2.0.0
+    option_a:
+      - 1080p
+      # - 4K
+      # - 5K    [Practical for high core count systems.]
+
+  - test: liquid-dsp-1.6.0
+    option_a:
+      # - 1
+      # - 2
+      # - 4
+      # - 8
+      # - 16
+      - 32
+      # - 64
+      # - 96
+    option_b:
+      - 32
+      - 57
+      - 512
+
+  - test: leveldb-1.1.0
+    option_a:
+      - Sequential Fill
+      - Random Fill
+      # - Overwrite
+      # - Fill Sync
+      # - Random Read
+      # - Random Delete
+      # - Hot Read
+      # - Seek Random
+
+  - test: cloverleaf-1.2.0
+    option_a:
+      # - clover_bm         [Shortest test]
+      - clover_bm64_short
+      # - clover_bm16       [Most time consuming model for high core count servers]
+
+  - test: hadoop-1.0.0
+    option_a: # Operation
+      - Create
+      - Open
+      - Delete
+      - File Status
+      - Rename
+    option_b: # Threads
+      # - 20
+      # - 50
+      - 100
+      # - 500
+      - 1000
+    option_c: # Files
+      # - 100000
+      - 1000000
+      # - 10000000
+
+  - test: apache-3.0.0
+    option_a:
+      - 4
+      # - 20 # The test quit with a non-zero exit status.
+      # - 100
+      # - 200
+      # - 500
+      # - 1000
+
+  - test: aom-av1-3.12.0
+    option_a: # Encoder Mode
+      # 1: Speed 11 Realtime [Fastest]
+      # 2: Speed 10 Realtime
+      - Speed 9 Realtime
+      # 4: Speed 8 Realtime
+      # 5: Speed 6 Realtime
+      - Speed 6 Two-Pass
+      # 7: Speed 4 Two-Pass
+      # 8: Speed 0 Two-Pass  [Slowest]
+    option_b: # Input
+      # - Bosphorus 4K
+      - Bosphorus 1080p
+
+  - test: graph500-1.0.2
+    option_a: # Scale
+      - 1 # 26 [Smallest, requires ~18GB of RAM]
+      # - 2 # 29 [Requires ~138GB of RAM] # The test quit with a non-zero exit status.
+
+  - test: intel-mlc-1.1.0
+    option_a:
+      - Peak Injection Bandwidth
+      - Max Bandwidth
+      - Idle Latency
+
+  - test: ospray-studio-1.2.0
+    option_a: # Camera
+      - 1
+      - 2
+      - 3
+    option_b: # Resolution
+      - 1080p
+      # - 4K    [More time consuming, useful for larger core count servers]
+    option_c:
+      - 1
+      # - 16
+      # - 32
+    option_d:
+      - CPU
+      # - oneAPI SYCL GPU
+
+  - test: nginx-3.0.1
+    option_a: # Connections
+      # - 1 # number of connections must be >= threads
+      # - 20
+      - 100
+      # - 200
+      # - 500
+      # - 1000
+      # - 4000
+
+  - test: appleseed-1.0.1
+    option_a:
+      - Emily
+      - Disney Material
+      - Material Tester
+
+  - test: botan-1.6.0
+    option_a:
+      - AES-256
+      - Blowfish
+      - CAST-256
+      - KASUMI
+      - Twofish
+      - ChaCha20Poly1305
+
+  - test: build-python-1.0.0
+    option_a:
+      - 1 # Default
+      - 2 # Released Build, PGO + LTO Optimized
+
+  - test: bullet-1.2.2
+    option_a:
+      - 3000 Fall
+      - 1000 Stack
+      - 136 Ragdolls
+      - 1000 Convex
+      - Prim Trimesh
+      - Convex Trimesh
+      - Raytests
+
+  - test: cachebench-1.2.0
+    option_a:
+      - Read
+      - Write
+      - Read / Modify / Write
+
+  - test: compilebench-1.0.3
+    option_a:
+      - Initial Create
+      - Compile
+      - Read Compiled Tree
+
+  - test: compress-lz4-1.0.0
+    option_a:
+      - 1
+      - 3
+      - 9
+
+  - test: cpp-perf-bench-1.0.0
+    option_a:
+      - Stepanov Abstraction
+      - Stepanov Vector
+      - Function Objects
+      - Atol
+      - Ctype
+      - Math Library
+      # - Random Numbers # runtime > 30m
+
+  - test: dacapobench-1.1.0
+    option_a:
+      - Eclipse
+      - Avrora AVR Simulation Framework
+      - Batik SVG Toolkit
+      - FOP Print Formatter
+      - PMD Source Code Analyzer
+      - Apache Tomcat
+      - Apache Xalan XSLT
+      - Apache Lucene Search Index
+      - Apache Lucene Search Engine
+      - H2 Database Engine
+      - Jython
+      - Tradebeans
+      - Tradesoap
+      - BioJava Biological Data Framework
+      # - Apache Cassandra # The test quit with a non-zero exit status.
+      - GraphChi
+      - H2O In-Memory Platform For Machine Learning
+      - jMonkeyEngine
+      - Apache Kafka
+      - Spring Boot
+      - Zxing 1D/2D Barcode Image Processing
+
+  - test: dav1d-1.16.0
+    option_a:
+      - Summer Nature 1080p
+      - Summer Nature 4K
+      - Chimera 1080p
+      - Chimera 1080p 10-bit
+
+  - test: embree-1.6.1
+    option_a:
+      - Pathtracer
+      - Pathtracer ISPC
+    option_b:
+      - Asian Dragon
+      - Asian Dragon Obj
+      - Crown
+
+  - test: etcpak-1.1.0
+    option_a:
+      - Single-Threaded
+      - Multi-Threaded
+    option_b:
+      - ETC2
+      - DXT1
+
+  - test: ffmpeg-6.1.0
+    option_a:
+      - libx264
+      - libx265
+    option_b:
+      - Live
+      - Upload
+      - Platform
+      - Video On Demand
+      # - Upload # this is duplicate to the second
+
+  - test: fftw-1.2.0
+    option_a:
+      - Stock
+      - Float + SSE
+    option_b:
+      # - 1D FFT Size 32
+      # - 1D FFT Size 64
+      - 1D FFT Size 128
+      # - 1D FFT Size 256
+      # - 1D FFT Size 512
+      # - 1D FFT Size 1024
+      # - 1D FFT Size 2048
+      # - 1D FFT Size 4096
+      # - 2D FFT Size 32
+      - 2D FFT Size 64
+      # - 2D FFT Size 128
+      # - 2D FFT Size 256
+      # - 2D FFT Size 512
+      # - 2D FFT Size 1024
+      # - 2D FFT Size 2048
+      # - 2D FFT Size 4096
+
+  - test: fs-mark-1.0.3
+    option_a:
+      - 1 # 1000 Files, 1MB Size
+      - 2 # 1000 Files, 1MB Size, No Sync/FSync
+      # - 3 # 5000 Files, 1MB Size, 4 Threads
+      # - 4 # 4000 Files, 32 Sub Dirs, 1MB Size
+
+  - test: glibc-bench-1.8.0
+    option_a:
+      - ffsll
+      - ffs
+      - pthread_once
+      - ffsll
+      - tanh
+      - sqrt
+      - sin
+      - cos
+      - asinh
+      - atanh
+      - sincos
+      - sinh
+      - modf
+      - exp
+      - log2
+
+  - test: graphics-magick-2.2.0
+    option_a:
+      - HWB Color Space
+      - Noise-Gaussian
+      - Enhanced
+      - Resizing
+      - Rotate
+      - Sharpen
+      - Swirl
+
+  - test: hackbench-1.0.0
+    option_a: # Count
+      - 1
+      # - 2
+      # - 4
+      # - 8
+      # - 16
+      # - 32 # E: Creating fdpair (error: Too many open files)
+    option_b: # Type
+      - Process
+      - Thread
+
+  - test: idle-1.2.0
+    option_a:
+      - 1 # Enter Positive Number
+
+  - test: influxdb-1.0.2
+    option_a:
+      - 4
+      - 64
+      - 1024
+
+  - test: ior-1.1.1
+    option_a: # Block Size
+      - 2MB
+      # - 4MB
+      # - 8MB
+      # - 16MB
+      # - 32MB
+      # - 64MB
+      # - 256MB
+      # - 512MB
+      - 1024MB
+    option_b:
+      - Default Test Directory
+      # - /opt/rootfs # don't touch the rootfs dir
+
+  - test: ipc-benchmark-1.0.0
+    option_a:
+      - Unnamed Pipe
+      - FIFO Named Pipe
+      - Unnamed Unix Domain Socket
+      - TCP Socket
+    option_b: # Message Bytes
+      - 128
+      # - 256
+      # - 512
+      # - 1024
+      # - 2048
+      - 4096
+
+  - test: java-scimark2-1.2.0
+    option_a:
+      - Composite
+      - Fast Fourier Transform
+      - Jacobi Successive Over-Relaxation
+      - Monte Carlo
+      - Sparse Matrix Multiply
+      - Dense LU Matrix Factorization
+
+  - test: john-the-ripper-1.8.0
+    option_a:
+      - MD5
+      - Blowfish
+
+  - test: jpegxl-1.5.0
+    option_a:
+      - JPEG
+      - PNG
+    option_b:
+      - 1 # 80
+      - 2 # 90  [Default]
+      # - 3 # 100 [Lossless]
+
+  - test: kvazaar-1.2.0
+    option_a:
+      - Bosphorus 1080p
+      - Bosphorus 4K
+    option_b:
+      # - 1 # Slow
+      - 2 # Medium     [Default]
+      - 3 # Very Fast
+      # - 4 # Super Fast
+      # - 5 # Ultra Fast
+
+  - test: luajit-1.1.0
+    option_a:
+      - Composite
+      - Fast Fourier Transform
+      - Jacobi Successive Over-Relaxation
+      - Monte Carlo
+      - Sparse Matrix Multiply
+      - Dense LU Matrix Factorization
+
+  - test: lzbench-1.1.1
+    option_a:
+      - Zstd 1
+      - Zstd 8
+      - Brotli 0
+      - Brotli 2
+      - Libdeflate 1
+      - XZ 0
+      - Crush 0
+
+  - test: mbw-1.0.0
+    option_a:
+      - Memory Copy
+      - 2 # Memory Copy, Fixed Block Size
+    option_b:
+      - 128 MiB
+      # - 512 MiB
+      # - 1024 MiB
+      # - 4096 MiB
+      # - 8192 MiB
+
+  - test: memcached-1.2.0
+    option_a:
+      - "1:100"
+      - "1:10"
+      - "1:5"
+      - "1:1"
+      - "5:1"
+
+  - test: mocassin-1.1.0
+    option_a:
+      - Dust 2D tau100.0
+      - Gas HII40
+
+  - test: multichase-1.0.2
+    option_a:
+      - 1 # 256MB Array, 256 Byte Stride
+      # - 2 # 4MB Array, 64 Byte Stride
+      # - 3 # 1GB Array, 256 Byte Stride
+      # - 4 # 1GB Array, 256 Byte Stride, 2 Threads
+      - 5 # 1GB Array, 256 Byte Stride, 4 Threads
+
+  - test: mutex-1.0.0
+    option_a:
+      - Mutex Lock Unlock std::mutex
+      # - Mutex Lock Unlock std::mutex # duplicate to the first one
+      - Mutex Lock Unlock pthread_mutex
+      - Mutex Lock Unlock ticket_spinlock
+      - Mutex Lock Unlock spinlock
+      - Mutex Lock Unlock spinlock_amd
+      - Shared Mutex Lock Shared
+      - Semaphore Release And Acquire
+
+  - test: neatbench-1.0.4
+    option_a:
+      - CPU
+      # - GPU # need CUDA compatible hardware
+      - All (CPU + GPU)
+
+  - test: nekrs-1.1.0
+    option_a:
+      - TurboPipe Periodic
+      - Kershaw
+
+  - test: nettle-1.1.0
+    option_a:
+      - sha512
+      - poly1305-aes
+      - aes256
+      - chacha
+
+  - test: npb-1.4.5
+    option_a:
+      - BT.C [Block Tri-diagonal solver]
+      - EP.C [Embarrassingly Parallel]
+      - EP.D [Embarrassingly Parallel]
+      - FT.C [discrete 3D fast Fourier Transform]
+      - LU.C [Lower-Upper Gauss-Seidel solver]
+      - SP.B [Scalar Penta-diagonal solver]
+      - IS.D [Integer Sort]
+      - MG.C [Multi-Grid on a sequence of meshes]
+      - CG.C [Conjugate Gradient]
+
+  - test: nuttcp-1.0.3
+    option_a:
+      - TCP Transfer - Default
+      - TCP Transfer - Server To Client
+      - 10G+ UDP
+    option_b:
+      - "127.0.0.1"
+
+  - test: osbench-1.0.2
+    option_a:
+      - Create Files
+      - Create Processes
+      - Create Threads
+      - Launch Programs
+      - Memory Allocations
+
+  - test: minibude-1.0.0
+    option_a:
+      - 1 # BM1 [Smaller problem size.]
+      - 2 # BM2 [Intended for larger servers.]
+
+  - test: libxsmm-1.0.1
+    option_a: # M N K
+      # - 32
+      # - 64
+      - 128
+      - 256
+
+  - test: draco-1.6.1
+    option_a:
+      # - Church Facade # The test quit with a non-zero exit status.
+      - Lion
+
+  - test: mkl-dnn-1.3.1
+    option_a:
+      - Deconvolution Batch deconv_1d
+      - Deconvolution Batch deconv_3d
+      - IP Batch 1D
+      - IP Batch All
+      # - Recurrent Neural Network Training # The test quit with a non-zero exit status.
+      # - Recurrent Neural Network Inference # The test quit with a non-zero exit status.
+    option_b:
+      - f32
+      - u8s8f32      [Optimized For AVX-512]
+      - bf16bf16bf16 [Optimized For AVX-512 + VNNI]
+
+  - test: heffte-1.1.0
+    option_a:
+      - r2c
+      - c2c
+    option_b:
+      - Stock
+      - FFTW
+
+  - test: blosc-1.3.0
+    option_a:
+      - blosclz shuffle
+      - blosclz noshuffle
+      - blosclz bitshuffle
+    option_b:
+      - 8MB
+      - 16MB
+      - 32MB
+      - 64MB
+      - 128MB
+      - 256MB
+
+  - test: hammerdb-postgresql-1.1.1
+    option_a: # Virtual Users
+      # - 1 # this is "1: 8", but do not use 8 as 8 is "8: Test All Options"
+      # - 16
+      # - 32
+      - 64
+      # - 128
+      # - 256
+      # - 512 # runtime > 4h
+    option_b: # Warehouses
+      - 100
+      # - 250
+      # - 500
+      # - 1000
+
+  - test: cp2k-1.5.0
+    option_a:
+      - Fayalite-FIST
+      - H20-64
+      - H20-256
+
+  - test: memtier-benchmark-1.5.0
+    option_a:
+      - 50
+      - 100
+      - 500
+    option_b:
+      - 1:10
+      - 1:5
+      - 1:1
+      - 5:1
+      - 10:1

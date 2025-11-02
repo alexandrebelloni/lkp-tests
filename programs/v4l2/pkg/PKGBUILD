@@ -2,19 +2,30 @@ pkgname=v4l2
 pkgver=git
 pkgrel=1
 arch=('i386' 'x86_64' 'aarch64')
-url="https://git.linuxtv.org//v4l-utils.git/"
+url="https://git.linuxtv.org/v4l-utils.git/"
 license=('GPL')
-source=("git://linuxtv.org/v4l-utils.git" "https://github.com/umlaeute/v4l2loopback.git")
+source=("$pkgname"::"git://linuxtv.org/v4l-utils.git"
+	"https://github.com/umlaeute/v4l2loopback.git")
 md5sums=('SKIP' 'SKIP')
 
-build() {
-	cd "$srcdir/v4l-utils"
-	./bootstrap.sh || return
-	./configure --prefix="${pkgdir}/lkp/benchmarks/v4l2" || return
-	make || return
-	make install
+. $LKP_SRC/lib/tests/pkgbuild.sh
+
+prepare()
+{
+	prepare_benchmark_path
 }
 
-package() {
-	cp -af "$srcdir/v4l2loopback" "${pkgdir}/lkp/benchmarks"
+build()
+{
+	cd_src_pkg_dir
+
+	meson setup build/
+	ninja -C build/
+}
+
+package()
+{
+	DESTDIR=$benchmark_path ninja -C build/ install
+
+	pack_contents "$srcdir/v4l2loopback" "${pkgdir}/lkp/benchmarks"
 }

@@ -46,15 +46,20 @@ module LKP
       # program: turbostat, turbostat-dev
       def find_depends_file(program)
         candidates = ["#{LKP_SRC}/distro/depends/#{program}", "#{PROGRAMS_ROOT}/#{program}/pkg/depends"]
-        candidates += "#{PROGRAMS_ROOT}/#{program.sub(/-dev$/, '')}/pkg/depends-dev" if program =~ /-dev$/
+        candidates += ["#{PROGRAMS_ROOT}/#{program.sub(/-dev$/, '')}/pkg/depends-dev"] if program =~ /-dev$/
 
         candidates.find { |file| File.exist? file }
       end
 
       def find_pkg_dir(program)
         [
-          "#{PROGRAMS_ROOT}/#{program}/pkg",
-          "#{LKP_SRC}/pkg/#{program}"
+          "#{PROGRAMS_ROOT}/#{program}/pkg"
+        ].find { |path| Dir.exist? path }
+      end
+
+      def find_program_dir(program)
+        [
+          "#{PROGRAMS_ROOT}/#{program}"
         ].find { |path| Dir.exist? path }
       end
     end

@@ -2,7 +2,7 @@
 # Contributor: Christoph Zeiler <archNOSPAM_at_moonblade.dot.org>
 
 pkgname=lzlib
-pkgver=1.14
+pkgver=1.15
 pkgrel=1
 pkgdesc="A library providing in-memory LZMA compression and decompression functions"
 arch=('i386' 'x86_64' 'aarch64')
@@ -13,17 +13,23 @@ options=('!emptydirs')
 source=(http://download.savannah.gnu.org/releases/lzip/$pkgname/$pkgname-$pkgver.tar.gz) # http://download.savannah.gnu.org/releases/lzip/lzlib/lzlib-1.14.tar.gz
 sha256sums=('SKIP')
 
-build() {
-  cd "${srcdir}"/$pkgname-$pkgver
+. $LKP_SRC/lib/tests/pkgbuild.sh
 
-  ./configure --prefix=/usr --enable-shared
-  make
+prepare()
+{
+	prepare_benchmark_path
+	rename_versioned_src_pkg_dir
 }
 
-package() {
-  cd "${srcdir}"/$pkgname-$pkgver
+build()
+{
+  make_src_pkg --prefix=/usr --enable-shared
+}
 
-  make DESTDIR="${pkgdir}" install
+package()
+{
+  make_install_src_pkg DESTDIR="${pkgdir}"
 
+  cd_src_pkg_dir
   install -Dm755 minilzip "${pkgdir}"/usr/bin/minilzip
 }

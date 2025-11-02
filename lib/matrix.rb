@@ -165,7 +165,7 @@ def create_stats_matrix(result_root)
                  else
                    v.sum.to_f / stats_part_len
                  end
-      stats["#{k}.max"] = v.max if should_add_max_latency k
+      stats["#{k}.max"] = v.max if add_max_latency?(k)
     end
     matrix.merge! monitor_stats
   end
@@ -312,7 +312,7 @@ def check_warn_test_error(matrix, _result_root)
     last_state.is_incomplete_run
     last_state.exit_fail
     stderr.has_stderr
-    phoronix-test-suite.has_failure
+    pts.has_failure
   )
 
   ids.each do |errid|

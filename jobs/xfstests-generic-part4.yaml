@@ -13,7 +13,7 @@ fs:
   - btrfs
   - f2fs
   - udf
-  - bcachefs
+  # - bcachefs
   # - ocfs2 # mount.ocfs2 known bug
 
 xfstests:
@@ -38,6 +38,8 @@ xfstests:
     - generic-group-73
     - generic-group-74
     - generic-group-75
+    - generic-group-76
+    - generic-group-77
     - generic-no-xfs-bug-on-assert
 
 ---
@@ -47,7 +49,7 @@ fs:
   - btrfs
   - f2fs
   - udf
-  - bcachefs
+  # - bcachefs
 
 xfstests:
   test:
@@ -59,7 +61,7 @@ fs:
   - btrfs
   - f2fs
   - udf
-  - bcachefs
+  # - bcachefs
 
 xfstests:
   test:
@@ -71,7 +73,7 @@ fs:
   - xfs
   - btrfs
   - udf
-  - bcachefs
+  # - bcachefs
 
 xfstests:
   test:
@@ -82,7 +84,7 @@ fs:
   - xfs
   - btrfs
   - udf
-  - bcachefs
+  # - bcachefs
 
 xfstests:
   test:
@@ -93,7 +95,7 @@ fs:
   - ext2
   - xfs
   - btrfs
-  - bcachefs
+  # - bcachefs
 
 xfstests:
   test:
@@ -105,7 +107,7 @@ fs:
   - xfs
   - btrfs
   - f2fs
-  - bcachefs
+  # - bcachefs
 
 xfstests:
   test:
@@ -132,6 +134,7 @@ xfstests:
     - generic-metadata-journaling-34
     - generic-metadata-journaling-35
     - generic-metadata-journaling-37
+    - generic-metadata-journaling-38
 
 ---
 fs:
@@ -139,7 +142,7 @@ fs:
   - xfs
   - f2fs
   - udf
-  - bcachefs
+  # - bcachefs
 
 xfstests:
   test:
@@ -150,7 +153,7 @@ fs:
   - ext4
   - xfs
   - f2fs
-  - bcachefs
+  # - bcachefs
 
 xfstests:
   test:
@@ -174,7 +177,7 @@ fs:
   - xfs
   - btrfs
   - f2fs
-  - bcachefs
+  # - bcachefs
   # - ocfs2 # mount.ocfs2 known bug
 
 xfstests:
@@ -190,7 +193,7 @@ fs:
   - xfs
   - btrfs
   - f2fs
-  - bcachefs
+  # - bcachefs
   # - ocfs2 # mount.ocfs2 known bug
 
 xfstests:
@@ -204,7 +207,7 @@ fs:
   - xfs
   - btrfs
   - udf
-  - bcachefs
+  # - bcachefs
   # - ocfs2 # mount.ocfs2 known bug
 
 xfstests:
@@ -215,7 +218,7 @@ xfstests:
 fs:
   - ext4
   - f2fs
-  - bcachefs
+  # - bcachefs
 
 xfstests:
   test:
@@ -228,7 +231,7 @@ fs:
   - xfs
   - f2fs
   - udf
-  - bcachefs
+  # - bcachefs
   # - ocfs2 # mount.ocfs2 known bug
 
 xfstests:

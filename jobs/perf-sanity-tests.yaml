@@ -8,5 +8,7 @@ perf-sanity-tests:
   perf_compiler:
     - gcc
     - clang
-
-timeout: 90m
+  group:
+    - group-00
+    - group-01
+    - group-02

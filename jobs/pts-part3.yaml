@@ -1,0 +1,283 @@
+suite: pts
+testcase: pts
+category: benchmark
+
+need_memory: 8G
+
+pts:
+  - test:
+    - build-gcc-1.4.0
+    - mnn-2.1.0
+    - petsc-1.0.0
+    - build-gem5-1.1.0
+    - build-nodejs-1.4.0
+    - asmfish-1.1.2
+    - vosk-1.0.1
+    - gpaw-1.2.0
+
+  - test: encodec-1.0.1
+    option_a:
+      # - 1.5 kbps
+      # - 3 kbps
+      - 6 kbps
+      # - 24 kbps
+
+  - test: openradioss-1.1.1
+    option_a:
+      - Bird Strike on Windshield
+      - Rubber O-Ring Seal Installation
+      # - Cell Phone Drop Test                                  [Least time consuming model.]
+      - Bumper Beam
+      # - INIVOL and Fluid Structure Interaction Drop Container [Very time consuming model.]
+      # - Chrysler Neon 1M                                      [Very time consuming model for HPC.]
+      # - Ford Taurus 10M                                       [The most time consuming model for HPC.]
+
+  - test: build-llvm-1.5.0
+    option_a:
+      - Ninja
+      - Unix Makefiles
+
+  - test: numenta-nab-1.1.1
+    option_a:
+      - Bayesian Changepoint
+      - Windowed Gaussian
+      - Relative Entropy
+      - Earthgecko Skyline
+      - KNN CAD
+      - Contextual Anomaly Detector OSE
+
+  - test: openems-1.0.0
+    option_a:
+      - pyEMS Coupler
+      # - openEMS MSL_NotchFilter
+
+  - test: easywave-1.0.0
+    option_a:
+      - 1 # 240  [Intended for very slow systems or just a quick reference run.]
+      - 2 # 1200
+      - 3 # 2400 [Just intended for very large core count servers / HPC]
+
+  - test: openssl-3.1.0
+    option_a:
+      - RSA4096
+      - SHA256
+      - SHA512
+      - AES-128-GCM
+      - AES-256-GCM
+      - ChaCha20
+      - ChaCha20-Poly1305
+
+  - test: dbench-1.0.2
+    option_a: # client count
+      - 1
+      - 6
+      # - 12
+      # - 48
+      # - 128
+      # - 256
+
+  - test: dragonflydb-1.1.0
+    option_a: # Clients Per Thread
+      - 10
+      # - 20
+      # - 50
+      # - 60
+      # - 100
+    option_b: # Set To Get Ratio
+      - "1:100"
+      # - "1:10"
+      # - "1:5"
+      # - "1:1"
+      # - "5:1"
+
+  - test: cryptopp-1.1.0
+    option_a:
+      - Unkeyed Algorithms
+      - Keyed Algorithms
+      # - All Algorithms     [This option can be very time consuming.]
+
+  - test: hammerdb-mariadb-1.1.0
+    option_a:
+      - 8
+      # - 16
+      # - 32
+      # - 64
+      # - 128
+      # - 256
+      # - 512
+    option_b:
+      - 100
+      # - 250
+      # - 500
+      # - 1000
+
+  - test: lczero-1.7.0
+    option_a:
+      # - BLAS # Download Failed: https://storage.lczero.org/files/networks-contrib/t1-256x10-distilled-swa-2432500.pb.gz
+      - Eigen
+
+  - test: lammps-1.4.0
+    option_a:
+      - 1 # Rhodopsin Protein [Small input, runs very quickly on modern hardware.]
+      - 2 # 20k Atoms         [A larger input for large core-count systems.]
+
+  - test: ngspice-1.0.0
+    option_a:
+      - C2670
+      - C7552
+
+  - test: blogbench-1.1.0
+    option_a:
+      - Read
+      - Write
+
+  - test: laghos-1.0.0
+    option_a:
+      - 1 # Sedov Blast Wave, ube_922_hex.mesh
+      - 2 # Triple Point Problem
+
+  - test: cyclictest-1.0.0
+    option_a:
+      - 1 # clock_nanosleep TIME_ABSTIME, Interval 10000 ms, 10000 Loops
+      - 2 # POSIX Timer, Interval 10000 ms, 10000 Loops
+      - 3 # clock_nanosleep TIME_ABSTIME, Interval 500 ms, 100000 Loops
+      - 4 # POSIX Timer, Interval 500 ms, 100000 Loops
+
+  - test: couchdb-1.4.1
+    option_a: # Bulk Size
+      - 100
+      - 300
+      # - 500 # PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted
+    option_b: # Inserts
+      - 1000
+      # - 3000 # runtime > 98m on 500-3000 lkp-csl-2sp7
+
+  - test: opencv-1.3.0
+    option_a:
+      - DNN - Deep Neural Network
+      - Features 2D
+      - Object Detection
+      - Core
+      - Graph API
+      - Image Processing
+      - Stitching
+      - Video
+
+  - test: openfoam-1.2.0
+    option_a: # Input
+      - 1 # motorBike                         [Simple, not as demanding as drivaerFastback]
+      # - 2 # drivaerFastback, Small Mesh Size  [Less time consuming, still needs a powerful CPU]
+      # - 3 # drivaerFastback, Medium Mesh Size [3M Cells]
+      # - 4 # drivaerFastback, Large Mesh Size  [22.5M Cells, most time consuming]
+
+  - test: openvkl-2.0.0
+    option_a:
+      - vklBenchmarkCPU Scalar
+      - vklBenchmarkCPU ISPC
+      # - vklBenchmarkGPU Intel oneAPI SYCL # No device of requested type available
+
+  - test: pgbench-1.14.0
+    option_a: # Scaling Factor
+      - 1 # 1
+      # - 2 # 100
+      # - 3 # 1000
+      # - 4 # 10000
+      # - 5 # 25000 [Intended for very large servers.]
+    option_b: # Clients
+      # - 1
+      # - 50
+      # - 100
+      # - 250
+      # - 500
+      - 800
+      # - 1000
+      # - 5000
+    option_c: # Mode
+      - Read Write
+      - Read Only
+
+  - test: helsing-1.0.2
+    option_a:
+      - 12 digit
+      # - 14 digit # runtime > 2h on lkp-csl-2sp7
+
+  - test: webp2-1.2.1
+    option_a:
+      - Default
+      - 2 # Quality 75, Compression Effort 7
+      - 3 # Quality 95, Compression Effort 7
+      - 4 # Quality 100, Compression Effort 5
+      - 5 # Quality 100, Lossless Compression
+
+  - test: hbase-1.1.0
+    option_a: # Rows
+      - 1 # 10000    [Quickest]
+      # - 2 # 1000000  [Hbase Default]
+      # - 3 # 2000000
+      # - 4 # 10000000 [Longest / most time consuming]
+    option_b: # Test
+      # - Random Write # The test run did not produce a result.
+      # - Async Random Write # The test run did not produce a result.
+      # - Random Read # The test run did not produce a result.
+      # - Async Random Read # The test run did not produce a result.
+      - Sequential Write
+      # - Sequential Read # The test run did not produce a result.
+      # - Scan # The test run did not produce a result.
+      - Increment
+    option_c: # Clients
+      - 1 # 1
+      # - 2 # 4
+      # - 3 # 16
+      # - 4 # 32
+      # - 5 # 64
+      # - 6 # 128
+      # - 7 # 256
+      - 8 # 500
+
+  - test: duckdb-1.1.0
+    option_a:
+      # - IMDB # The test quit with a non-zero exit status.
+      - TPC-H Parquet
+      # - Clickbench # The test quit with a non-zero exit status
+
+  - test: minife-1.0.0
+    option_a:
+      - Small
+      # - Medium # PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted
+      # - Large
+
+  - test: hpcg-1.3.0
+    option_a:
+      - 104 104 104
+      # - 144 144 144
+      # - 160 160 160
+      # - 192 192 192
+    option_b:
+      - 1 # 60   [Shorter run-time]
+      # - 2 # 1800 [Official run-time]
+
+  - test: cockroach-1.0.2
+    option_a:
+      - 1 # KV, 95% Reads
+      - 2 # KV, 50% Reads
+      - 3 # KV, 60% Reads
+      - 4 # KV, 10% Reads
+      - 5 # MoVR
+    option_b:
+      - 128
+      - 256
+      - 512
+      - 1024
+
+  - test: pytorch-1.1.0
+    option_a:
+      - 1
+      - 16
+      - 32
+      - 64
+      - 256
+      - 512
+    option_b:
+      - ResNet-50
+      - ResNet-152
+      - Efficientnet_v2_l

@@ -1,0 +1,50 @@
+# noble
+crda:
+cython:
+dh-systemd: debhelper
+exfat-utils: exfatprogs
+freeglut:
+fuse: fuse3
+lib32gcc-dev: lib32gcc-12-dev
+libaio:
+libarchive: libarchive13t64
+libasound2:
+libcurl:
+libdw1: libdw1t64
+libevent-openssl: libevent-openssl-2.1-7
+libevent: libevent-2.1-7
+libglut3: libglut3.12
+libgsl: libgsl27
+libiniparser:
+libipsec-mb: libipsec-mb1
+libjson: libjson-c5
+libldap: libldap2
+libncurses: libncurses6
+libnfs: libnfs14
+libntfs: libntfs-3g89
+libperl5:
+libpolly-dev: libpolly-18-dev
+libprocps-dev:
+libprocps:
+libpython2:
+libpython3: libpython3.10
+libreadline5: readline-common
+libssl: libssl3
+libtirpc: libtirpc-common
+libunwind: libunwind-15
+liburcu:
+liburing: liburing2
+libx32gcc-dev: libx32gcc-12-dev
+libx32gcc1: libx32gcc-s1
+mariadb-server:mariadb-server-10.6
+netpipe-lam:
+netpipe-mpich2:
+netpipe-openmpi:
+netpipe-pvm:
+netpipe-tcp:
+perl-modules-5: perl-modules-5.38
+python3-crypto: python3-pycryptodome
+python3-gobject:
+python3-tox: tox
+python: python-is-python3
+qt5-default: qtbase5-dev

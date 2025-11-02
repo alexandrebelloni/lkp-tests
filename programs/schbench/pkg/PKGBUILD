@@ -7,12 +7,19 @@ license=('GPL')
 source=("https://git.kernel.org/pub/scm/linux/kernel/git/mason/schbench.git")
 md5sums=('SKIP')
 
-build() {
-	cd "$srcdir/$pkgname"
-	CFLAGS="" make
+. $LKP_SRC/lib/tests/pkgbuild.sh
+
+prepare()
+{
+	prepare_benchmark_path
 }
 
-package() {
-	mkdir -p "$pkgdir/lkp/benchmarks/schbench"
-	cp -r "$srcdir/$pkgname/"* "$pkgdir/lkp/benchmarks/schbench"
+build()
+{
+	CFLAGS="" make_src_pkg
+}
+
+package()
+{
+	pack_src_pkg_contents
 }

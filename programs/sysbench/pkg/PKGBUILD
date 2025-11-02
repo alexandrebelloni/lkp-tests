@@ -8,16 +8,21 @@ license=('GPL')
 source=("https://github.com/akopytov/sysbench.git")
 md5sums=('SKIP')
 
-build() {
-  cd "$srcdir/$pkgname"
-  ./autogen.sh
-  # running oltp by sysbench may get "Illegal instruction"
-  # error on some arches so avoid it by --without-gcc-arch
-  ./configure --prefix=/usr --without-gcc-arch --without-mysql
-  make
+. $LKP_SRC/lib/tests/pkgbuild.sh
+
+prepare()
+{
+	prepare_benchmark_path
 }
 
-package() {
-  cd "$srcdir/$pkgname"
-  make DESTDIR=$pkgdir install
+build()
+{
+  # running oltp by sysbench may get "Illegal instruction"
+  # error on some arches so avoid it by --without-gcc-arch
+  make_src_pkg --prefix=/usr --without-gcc-arch --without-mysql
+}
+
+package()
+{
+  make_install_src_pkg DESTDIR=$pkgdir
 }

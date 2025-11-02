@@ -1,6 +1,5 @@
 acl
 attr
-build-essential
 debhelper
 gettext
 libacl1-dev
@@ -8,7 +7,7 @@ libaio-dev
 libattr1-dev
 libblkid-dev
 libclang-dev
-libfuse-dev
+libfuse3-dev
 libgdbm-dev
 libicu-dev
 libiscsi-dev
@@ -21,7 +20,6 @@ liburcu-dev
 liburing-dev
 libuuid1
 libzstd-dev
-pkg-config
 uuid-dev
 valgrind
 xfslibs-dev

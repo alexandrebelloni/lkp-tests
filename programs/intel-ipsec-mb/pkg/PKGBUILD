@@ -1,20 +1,25 @@
 pkgname=intel-ipsec-mb
-pkgver=1.3
+pkgver=git
 pkgrel=1
 pkgdesc="Intel Multi-Buffer Crypto for IPsec Library."
 arch=('i386' 'x86_64' 'aarch64')
 license=('GPL')
-source=("https://github.com/intel/intel-ipsec-mb.git#tag=v$pkgver")
+source=("https://github.com/intel/intel-ipsec-mb.git")
 md5sums=('SKIP')
+
+. $LKP_SRC/lib/tests/pkgbuild.sh
+
+prepare()
+{
+	prepare_benchmark_path
+}
 
 build()
 {
-	cd "$srcdir/$pkgname"
-	make SHARED=n
+	make_src_pkg -- SHARED=n
 }
 
 package()
 {
-	mkdir -p "$pkgdir/lkp/benchmarks/intel-ipsec-mb"
-	cp "$srcdir/$pkgname/perf/"ipsec_perf "$pkgdir/lkp/benchmarks/intel-ipsec-mb"
+	pack_src_pkg_contents perf/ipsec_perf
 }

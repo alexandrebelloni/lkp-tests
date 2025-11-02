@@ -6,6 +6,4 @@ kernel-selftests-bpf:
   group:
     - net/netfilter
   test:
-    - nft_concat_range.sh
-
-timeout: 1h
+    - nft_concat_range_perf.sh

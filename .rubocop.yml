@@ -1,3 +1,5 @@
+require: rubocop-performance
+
 AllCops:
   NewCops: disable
   SuggestExtensions: false
@@ -11,7 +13,6 @@ Metrics/AbcSize:
   Exclude:
     - lib/changed_stat.rb
     - lib/compare.rb
-    - lib/dmesg.rb
     - lib/hash.rb
     - lib/job.rb
     - lib/job2sh.rb
@@ -47,7 +48,6 @@ Metrics/PerceivedComplexity:
 Metrics/BlockNesting:
   Exclude:
     - lib/hash.rb
-    - programs/suspend/parse
 
 Metrics/ClassLength:
   Enabled: false
@@ -154,11 +154,7 @@ Layout/BlockAlignment:
 
 Naming/AccessorMethodName:
   Exclude:
-    - 'lib/compare.rb'
-    - 'lib/data_store.rb'
-    - 'lib/nresult_root.rb'
     - 'lib/property.rb'
-    - 'lib/result_root.rb'
 
 Naming/MethodParameterName:
   Enabled: false
@@ -166,6 +162,6 @@ Naming/MethodParameterName:
 Naming/HeredocDelimiterNaming:
   Enabled: false
 
-# # Required Ruby version: 2.4
-# Performance/RegexpMatch:
-#   Enabled: false
+# Required Ruby version: 2.4
+Performance/RegexpMatch:
+  Enabled: false

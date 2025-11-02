@@ -12,7 +12,7 @@ cassandra::
 chromeswap::
 cyclictest::
 daxctl::
-dbench: tbench
+dbench:
 device-dax: ndctl
 eatmem: vm-scalability
 ebizzy::
@@ -28,6 +28,7 @@ igt::
 iozone::
 kbuild::
 ku-latency::
+kvm-unit-tests-qemu::
 kvm-unit-tests::
 leaking-addresses::
 lib-micro::
@@ -56,7 +57,6 @@ oltp::
 openssl-speed::
 otc-ddt::
 packetdrill::
-pbzip2::
 pepc::
 perf-bench-futex: perf
 perf-c2c: perf
@@ -73,14 +73,12 @@ perf::
 pft::
 phpbench::
 piglit::
-pixz::
-plzip::
 pm-qa::
 pmbench::
 pmu-tools::
-postmark::
 pybench::
 qat::
+qemu-next::
 qperf::
 reaim::
 redis-server::

@@ -2,6 +2,7 @@ LKP_SRC ||= ENV['LKP_SRC'] || File.dirname(__dir__)
 
 require 'time'
 
+require "#{LKP_SRC}/lib/string"
 require "#{LKP_SRC}/lib/common"
 require "#{LKP_SRC}/lib/property"
 require "#{LKP_SRC}/lib/yaml"
@@ -83,6 +84,8 @@ end
 class ResultRootCollection
   include Enumerable
 
+  attr_writer :date_glob, :queue
+
   def initialize(conditions = {})
     @conditions = conditions
     @date_glob = nil
@@ -98,16 +101,8 @@ class ResultRootCollection
     self
   end
 
-  def set_date_glob(glob)
-    @date_glob = glob
-  end
-
-  def set_date(time)
+  def apply_date(time)
     @date_glob = str_date(time)
-  end
-
-  def set_queue(queue)
-    @queue = queue
   end
 
   def each
@@ -134,7 +129,7 @@ end
 class Completion
   def initialize(line)
     fields = line.split
-    @time = Time.parse(fields[0..2].join(' '))
+    @time = fields[0..2].join(' ').to_time
     @_rt = MResultRoot.new fields[4]
     @status = fields.drop(4).join ' '
   end
@@ -358,7 +353,7 @@ def convert_all_mresult_root(date_from_in = nil, date_to_in = nil)
   date_to = date_of_time date_to_in
   n = 0
   while date <= date_to
-    rtc.set_date(date)
+    rtc.apply_date(date)
     rtc.each do |rt|
       n += 1
       _rt = rt._result_root

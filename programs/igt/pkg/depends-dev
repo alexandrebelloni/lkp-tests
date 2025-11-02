@@ -1,5 +1,4 @@
 autoconf
-automake
 cmake
 libasound2-dev
 libc-bin
@@ -8,9 +7,7 @@ libc6-dbg
 libc6-dev
 libcairo2-dev
 libcurl4-openssl-dev
-libdrm
 libdrm-dev
-libdrm-intel1
 libdw-dev
 libdw1
 libelf-dev
@@ -20,13 +17,11 @@ libkmod-dev
 libpciaccess-dev
 libpixman-1-dev
 libprocps-dev
-libtool
 libudev-dev
 libunwind-dev
 libxmlrpc-core-c3-dev
 make
 peg
-pkg-config
 python
 python-dev
 python-docutils

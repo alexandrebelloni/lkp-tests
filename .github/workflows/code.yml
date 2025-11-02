@@ -9,39 +9,52 @@ name: Ruby
 
 on:
   push:
-    branches: [ "master" ]
+    branches: ["master"]
   pull_request:
-    branches: [ "master" ]
+    branches: ["master"]
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  test-code:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        ruby-version: ['2.0', '2.5', '2.7', '3.2']
+        ruby-version: ['2.4', '2.5', '2.7', '3.2']
 
     steps:
-    - uses: actions/checkout@v3
-    - name: Set up Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: ${{ matrix.ruby-version }}
-    - run: bundle install
-    - run: rubocop -v
-    - run: bundle exec rake code
+      - uses: actions/checkout@v3
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby-version }}
+      - run: bundle install
+      - run: rubocop -v
+      - run: bundle exec rake code
 
-  test-packages:
+  test-packages-debian:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        image: ['centos/stream9', 'fedora/39', 'ubuntu/jammy', 'ubuntu/noble', 'debian/bookworm']
+        image: ['debian/bookworm', 'debian/trixie', 'debian/trixie-slim']
 
     steps:
       - uses: actions/checkout@v3
       - name: Build ${{ matrix.image }} image
-        run: docker build . -f docker/${{ matrix.image }}/Dockerfile -t lkp-tests/${{ matrix.image }}
+        run: bin/lkp docker build --image ${{ matrix.image }}
+      - name: Test packages on ${{ matrix.image }}
+        run: docker run -e DEBIAN_FRONTEND=noninteractive --rm --entrypoint '' lkp-tests/${{ matrix.image }} tools/test-packages.sh
+
+  test-packages-other:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        image: ['amazonlinux/2023', 'centos/stream9', 'fedora/41', 'opensuse/leap', 'oraclelinux/9', 'rockylinux/9', 'ubuntu/noble']
+
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build ${{ matrix.image }} image
+        run: bin/lkp docker build --image ${{ matrix.image }}
       - name: Test packages on ${{ matrix.image }}
         run: docker run -e DEBIAN_FRONTEND=noninteractive --rm --entrypoint '' lkp-tests/${{ matrix.image }} tools/test-packages.sh
